@@ -1,5 +1,5 @@
 {
-  "name": "swe-self-hosted-stack",
+  "name": "self-hosted",
   "version": "0.1.0",
   "description": "Self-hosted SWE stack: research docs and pitch deck",
   "scripts": {
@@ -10,13 +10,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mrsauravsahu/swe-self-hosted-stack.git"
+    "url": "git+https://github.com/mrsauravsahu/self-hosted.git"
   },
   "license": "UNLICENSED",
   "bugs": {
-    "url": "https://github.com/mrsauravsahu/swe-self-hosted-stack/issues"
+    "url": "https://github.com/mrsauravsahu/self-hosted/issues"
   },
-  "homepage": "https://github.com/mrsauravsahu/swe-self-hosted-stack#readme",
+  "homepage": "https://github.com/mrsauravsahu/self-hosted#readme",
   "devDependencies": {
     "@marp-team/marp-cli": "^4.5.1"
   },

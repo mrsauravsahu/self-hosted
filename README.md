@@ -1,4 +1,4 @@
-# swe-self-hosted-stack
+# self-hosted
 
 Self-hosted, open source software engineering stack. Research and pitch.
 
@@ -11,6 +11,8 @@ Self-hosted, open source software engineering stack. Research and pitch.
 | `deck/themes/forge.css` | Deck theme |
 
 ## Deck
+
+Preview: https://mrsauravsahu.in/self-hosted/ (GitHub Pages, `gh-docs` branch).
 
 Tool: [Marp CLI](https://github.com/marp-team/marp-cli). MIT. Plain Markdown, one file.
 
