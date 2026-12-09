@@ -9,6 +9,7 @@ Self-hosted, open source software engineering stack. Research and pitch.
 | `docs/research-PERSONAL-STACK.md` | Personal stack (1 to 10 people): picks, drift rules, rollout |
 | `docs/presentation/personal-stack.md` | Pitch deck as Markdown slides (Marp) |
 | `docs/presentation/themes/forge.css` | Deck theme |
+| `docs/presentation/animated/index.html` | Animated scroll-story version of the deck (single HTML file, no build) |
 
 ## Deck
 
@@ -34,6 +35,7 @@ Commands:
 npm run deck:html        # web page: dist/deck/index.html
 npm run deck:pdf         # PDF: dist/deck/personal-stack.pdf
 npm run deck:serve       # live preview at http://localhost:8080
+npm run deck:web         # animated scroll page: docs/presentation/animated/index.html
 npm run deck:pdf:docker  # PDF via Docker, no local browser needed
 ```
 
