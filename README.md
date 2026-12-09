@@ -7,8 +7,8 @@ Self-hosted, open source software engineering stack. Research and pitch.
 | Path | What |
 | --- | --- |
 | `docs/research-PERSONAL-STACK.md` | Personal stack (1 to 10 people): picks, drift rules, rollout |
-| `deck/personal-stack.md` | Pitch deck as Markdown slides (Marp) |
-| `deck/themes/forge.css` | Deck theme |
+| `docs/presentation/personal-stack.md` | Pitch deck as Markdown slides (Marp) |
+| `docs/presentation/themes/forge.css` | Deck theme |
 
 ## Deck
 
