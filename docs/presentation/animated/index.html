@@ -5,242 +5,276 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Personal SWE stack: one login, one repo, no drift</title>
 <meta name="description" content="A self-hosted engineering stack for 1 to 10 people.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14171c;--ink2:#1b1e24;--slate:#3a404c;--light:#f1f3f5;--orange:#e8692c;--teal:#2a9d8f;--red:#d1495b;--muted:#7a8494;--peach:#fbe3d6;--mint:#ddf0ec;--ease:cubic-bezier(.2,.7,.2,1)}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font:18px/1.55 "Segoe UI",Calibri,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
-code{background:var(--light);padding:1px 6px;border-radius:5px;font-size:.88em;color:var(--slate)}
-.dark code{background:#ffffff14;color:var(--peach)}
-a{color:var(--teal)}
-/* progress + nav */
-#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--orange);transform-origin:0 50%;transform:scaleX(0);z-index:20}
-nav{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:20}
-nav a{width:10px;height:10px;border-radius:50%;background:#8a93a455;border:1px solid #8a93a4;transition:.3s var(--ease);display:block}
-nav a.on{background:var(--orange);border-color:var(--orange);transform:scale(1.5)}
-@media(max-width:700px){nav{display:none}}
-/* sections */
-section{min-height:100vh;padding:12vh 8vw;display:flex;flex-direction:column;justify-content:center;position:relative}
-section.dark{background:var(--ink);color:#fff}
-section.tint{background:var(--light)}
-.wrap{max-width:1040px;margin:0 auto;width:100%}
-.kicker{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:14px}
-h1{font-size:clamp(40px,8vw,96px);line-height:1.02;letter-spacing:-.03em}
-h2{font-size:clamp(28px,4.6vw,52px);line-height:1.1;letter-spacing:-.02em;margin-bottom:28px}
-h3{font-size:20px;margin-bottom:6px}
-p.lede{font-size:clamp(18px,2.2vw,26px);color:var(--slate);max-width:36ch}
-.dark p.lede{color:var(--peach)}
-em{font-style:normal;color:var(--orange)}
-/* reveal */
-.rv{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*110ms)}
-.in .rv,.rv.in{opacity:1;transform:none}
-.rv.l{transform:translateX(-50px)}.rv.r{transform:translateX(50px)}.rv.z{transform:scale(.85)}
-/* hero */
-#hero h1 span{display:inline-block;opacity:0;transform:translateY(60%) rotate(4deg);animation:up .9s var(--ease) forwards}
-#hero h1 span:nth-child(2){animation-delay:.18s}#hero h1 span:nth-child(3){animation-delay:.36s}
-@keyframes up{to{opacity:1;transform:none}}
-#hero .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;animation:float 14s ease-in-out infinite}
-#hero .o1{width:380px;height:380px;background:var(--orange);right:6%;top:12%}
-#hero .o2{width:300px;height:300px;background:var(--teal);right:26%;bottom:6%;animation-delay:-6s}
-@keyframes float{50%{transform:translate(-40px,40px) scale(1.15)}}
-.hint{position:absolute;bottom:28px;left:8vw;color:var(--muted);font-size:14px;animation:bob 2s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(8px)}}
-/* cards */
-.grid{display:grid;gap:18px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:var(--light);border-radius:14px;padding:20px 22px;transition:transform .3s var(--ease),box-shadow .3s}
-.tint .card{background:#fff}
-.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px #0001}
-.card.peach{background:var(--peach)}.card.mint{background:var(--mint)}
-.card.dk{background:var(--ink);color:#fff}
-.label{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.small{font-size:15px;color:var(--muted)}
-ul.tick{list-style:none;padding:0}
-ul.tick li{padding:6px 0 6px 28px;position:relative}
-ul.tick li:before{content:"";position:absolute;left:0;top:14px;width:14px;height:3px;background:var(--teal);border-radius:2px}
-/* drift diagram */
-.drift{display:flex;align-items:center;justify-content:center;gap:0;margin:10px 0 26px;flex-wrap:wrap}
-.drift .box{padding:20px 30px;border-radius:14px;font-weight:700;text-align:center;min-width:170px}
-.drift .tr{background:var(--ink);color:#fff;animation:slideA 5s ease-in-out infinite}
-.drift .cd{background:var(--peach);animation:slideB 5s ease-in-out infinite}
-.drift .box small{display:block;font-weight:400;opacity:.7}
-.drift .gap{width:90px;height:3px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 16px);position:relative;animation:gap 5s ease-in-out infinite}
-.drift .gap:after{content:"✕";position:absolute;left:50%;top:-14px;transform:translateX(-50%);color:var(--red);font-weight:900}
-@keyframes slideA{50%{transform:translateX(-28px)}}
-@keyframes slideB{50%{transform:translateX(28px)}}
-@keyframes gap{50%{width:170px}}
-/* pipeline */
-.pipe{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;position:relative;margin:26px 0}
-.pipe .st{flex:1;min-width:120px;background:#fff;border:2px solid #e3e6ea;border-radius:12px;padding:14px 10px;text-align:center;margin:6px 0;position:relative;transition:.4s var(--ease)}
-.pipe .st.hot{border-color:var(--orange);transform:translateY(-8px) scale(1.05);box-shadow:0 12px 26px #e8692c33;background:var(--peach)}
-.pipe .ar{align-self:center;color:var(--muted);padding:0 6px;font-size:22px}
-.login{background:var(--ink);color:#fff;border-radius:12px;padding:14px 20px;position:relative;overflow:hidden}
-.login:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff22 50%,transparent 70%);transform:translateX(-100%);animation:shine 3.5s infinite}
-@keyframes shine{60%,100%{transform:translateX(100%)}}
-/* loop */
-.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
-.loop .card{position:relative;padding-top:44px}
-.loop .card:before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:18px;width:38px;height:38px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;display:grid;place-items:center;transition:.6s var(--ease) calc(var(--i)*110ms + 300ms);transform:scale(0)}
-.in .loop .card:before,.loop.in .card:before{transform:scale(1)}
-.loop .card.bad{background:var(--peach)}
-/* table */
-table{border-collapse:collapse;width:100%;font-size:16px}
-th{background:var(--ink);color:#fff;text-align:left;padding:10px 14px}
-td{padding:10px 14px;border-bottom:1px solid #e3e6ea}
-tr.rv td{background:#fff}
-.out li{padding:6px 0;list-style:none}
-.out li:before{content:"✕ ";color:var(--red);font-weight:800}
-/* deploy */
-.stack{display:flex;flex-direction:column;gap:10px;max-width:560px}
-.layer{border-radius:12px;padding:14px 20px;background:#ffffff10;border:1px solid #ffffff22;display:flex;justify-content:space-between;gap:12px}
-.layer b{color:var(--orange)}
-/* footer cta */
-.steps{counter-reset:n;list-style:none;padding:0;margin-top:20px}
-.steps li{counter-increment:n;font-size:clamp(20px,2.6vw,30px);padding:14px 0 14px 64px;position:relative;border-bottom:1px solid #ffffff22}
-.steps li:before{content:counter(n);position:absolute;left:0;top:10px;width:44px;height:44px;border-radius:50%;border:2px solid var(--orange);color:var(--orange);display:grid;place-items:center;font-weight:800}
-.steps b{color:var(--orange)}
-@media(prefers-reduced-motion:reduce){
- *{animation:none!important;transition:none!important}
- .rv{opacity:1!important;transform:none!important}
- #hero h1 span{opacity:1;transform:none}
- .loop .card:before{transform:scale(1)}
+/* Palette from mrsauravsahu.github.io/DESIGN.md ("The Print Table"). No purple. */
+:root{
+  --bg:#0a0a0a;--surface:#111111;--surface-alt:#181817;--mat:#ede9e2;--border:#272725;
+  --text:#f4f2ee;--muted:#9b968d;--accent:#d9a441;--accent-dim:#8a6a2e;--ink:#1a1816;
+  --ease:cubic-bezier(.2,.7,.2,1)
 }
+*{box-sizing:border-box;margin:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font:400 16px/1.7 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);color:var(--text);overflow-x:hidden}
+code{color:var(--accent);font-size:.92em}
+.print code{color:#7a5a1e}
+b,strong{font-weight:600}
+em{font-style:normal;color:var(--accent)}
+/* film grain + vignette */
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.04;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse at center,transparent 55%,#000a 100%)}
+/* chrome */
+#bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+#frame{position:fixed;left:24px;bottom:20px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);z-index:40;mix-blend-mode:difference}
+#frame b{color:var(--accent)}
+#cur{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid var(--accent);border-radius:50%;pointer-events:none;z-index:70;opacity:0;transition:width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),background .25s}
+#cur.big{width:72px;height:72px;margin:-36px 0 0 -36px;background:#d9a44122}
+@media(hover:none){#cur{display:none}}
+#toast{position:fixed;left:50%;bottom:40px;translate:-50% 0;background:var(--mat);color:var(--ink);padding:10px 18px;border-radius:4px;font-size:13px;opacity:0;z-index:80;pointer-events:none}
+/* layout */
+section{position:relative;padding:14vh 8vw;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+section.alt{background:var(--surface)}
+.wrap{max-width:72rem;margin:0 auto;width:100%}
+.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.kicker:before{content:"";width:28px;height:1px;background:var(--accent-dim)}
+h1{font-weight:600;font-size:clamp(2.6rem,8.6vw,7.6rem);line-height:1;letter-spacing:-.04em}
+h2{font-weight:600;font-size:clamp(1.8rem,4.4vw,3.4rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:34px;max-width:20ch}
+h3{font-weight:600;font-size:1.05rem;margin-bottom:6px}
+p.lede{font-size:clamp(1rem,1.6vw,1.3rem);color:var(--muted);max-width:42ch}
+.muted{color:var(--muted)}
+.small{font-size:.8rem;color:var(--muted)}
+.label{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.ch{display:inline-block;will-change:transform}
+.ln{overflow:hidden;display:block;padding-bottom:.08em}
+/* prints (polaroid tiles) */
+.grid{display:grid;gap:26px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.print{background:linear-gradient(155deg,#f3efe8,var(--mat));color:var(--ink);padding:20px 20px 30px;border-radius:3px;
+  box-shadow:0 14px 34px #000a,inset 0 0 0 1px #fff6;rotate:var(--rot,0deg);transition:rotate .35s var(--ease),scale .35s var(--ease),box-shadow .35s;position:relative}
+.print:hover{rotate:0deg;scale:1.05;z-index:5;box-shadow:0 24px 50px #000c}
+.print .label{color:#6b655b}
+.print p,.print li{color:#3b3731;font-size:.9rem}
+.print h3{color:var(--ink)}
+.print .window{background:var(--ink);color:var(--accent);border-radius:2px;padding:12px;margin-bottom:14px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between}
+.slab{background:var(--surface-alt);border:1px solid var(--border);border-radius:6px;padding:22px 24px}
+.alt .slab{background:var(--bg)}
+ul.tick{list-style:none;padding:0}
+ul.tick li{padding:5px 0 5px 26px;position:relative}
+ul.tick li:before{content:"";position:absolute;left:0;top:16px;width:14px;height:1px;background:var(--accent)}
+/* hero */
+#hero{min-height:100vh;justify-content:flex-end;padding-bottom:16vh;overflow:hidden}
+#hero .prints{position:absolute;inset:0;pointer-events:none}
+#hero .prints i{position:absolute;width:clamp(120px,15vw,210px);aspect-ratio:3/3.6;background:linear-gradient(155deg,#f3efe8,var(--mat));border-radius:3px;box-shadow:0 20px 40px #000c;opacity:.9}
+#hero .prints i:after{content:"";position:absolute;inset:9% 9% 24% 9%;background:linear-gradient(135deg,#1d1b18,#0f0e0d 60%,var(--accent-dim))}
+.hint{position:absolute;bottom:26px;right:8vw;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hint:after{content:"";display:block;width:1px;height:46px;background:var(--accent);margin:10px auto 0;transform-origin:top;animation:tick 2s ease-in-out infinite}
+@keyframes tick{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* drift (pinned) */
+#problem{padding:0;display:block}
+#problem .pin{height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 8vw}
+.drift{display:flex;align-items:center;justify-content:center;gap:0;margin:20px 0 36px}
+.drift .box{padding:26px 38px;min-width:190px;text-align:center;border-radius:3px}
+.drift .tr{background:var(--surface-alt);border:1px solid var(--border)}
+.drift .cd{background:var(--mat);color:var(--ink)}
+.drift small{display:block;font-size:.75rem;opacity:.65}
+.drift .gap{height:1px;width:40px;background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 12px);position:relative}
+.drift .gap:after{content:"✕";position:absolute;left:50%;top:-12px;transform:translateX(-50%);color:var(--accent);opacity:var(--x,0)}
+.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.pains div{border-top:1px solid var(--border);padding-top:12px}
+/* horizontal stack */
+#stack{padding:0;display:block;overflow:hidden}
+#stack .pin{height:100vh;display:flex;flex-direction:column;justify-content:center;gap:28px}
+#stack .head{padding:0 8vw}
+.login{margin:0 8vw;border:1px solid var(--accent-dim);padding:14px 20px;border-radius:3px;position:relative;overflow:hidden}
+.login:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#d9a44122 50%,transparent 70%);transform:translateX(-100%);animation:shine 4s infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+.track{display:flex;gap:30px;padding:10px 8vw 10px;width:max-content}
+.track .print{width:clamp(210px,22vw,270px);flex:none}
+.track .print h3{font-size:1.4rem;margin-top:6px}
+.track .arrow{align-self:center;color:var(--accent);font-size:1.6rem;flex:none}
+.extras{margin:0 8vw;display:flex;gap:28px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.extras b{color:var(--accent)}
+/* table */
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th{text-align:left;font-weight:400;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--accent-dim)}
+td{padding:12px 14px;border-bottom:1px solid var(--border)}
+.out{list-style:none;padding:0}
+.out li{padding:7px 0;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--accent-dim)}
+.out li span{text-decoration:none;display:inline-block;color:var(--text)}
+/* loop */
+.loop{position:relative;padding-left:54px;max-width:46rem}
+.loop .rail{position:absolute;left:15px;top:6px;bottom:6px;width:1px;background:var(--border)}
+.loop .rail i{position:absolute;inset:0;background:var(--accent);transform-origin:top;transform:scaleY(0)}
+.step{position:relative;padding:0 0 38px;opacity:.35;transition:opacity .5s}
+.step.on{opacity:1}
+.step:before{content:attr(data-n);position:absolute;left:-54px;top:0;width:31px;height:31px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:grid;place-items:center;font-size:.8rem;color:var(--muted);transition:.4s}
+.step.on:before{border-color:var(--accent);color:var(--bg);background:var(--accent)}
+.step.fail h3{color:var(--accent)}
+/* deploy */
+.layers{display:flex;flex-direction:column;gap:8px}
+.layer{display:flex;justify-content:space-between;gap:14px;padding:14px 20px;border:1px solid var(--border);background:var(--bg);border-radius:3px}
+.layer b{color:var(--accent);margin-right:8px}
+.layer.first{border-color:var(--accent-dim)}
+/* next */
+.steps{list-style:none;padding:0;counter-reset:n}
+.steps li{counter-increment:n;font-size:clamp(1.1rem,2.4vw,1.9rem);padding:22px 0 22px 70px;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.steps li:before{content:counter(n,decimal-leading-zero);position:absolute;left:0;color:var(--accent);font-size:.9rem;top:34px}
+.steps b{color:var(--accent)}
+.steps li:after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.steps li.in:after{transform:scaleX(1)}
+@media(max-width:700px){#frame{display:none}.drift .box{min-width:120px;padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div id="bar"></div>
-<nav id="dots" aria-label="Sections"></nav>
+<div id="frame">frame <b id="fn">01</b> / <span id="ft">11</span></div>
+<div id="cur"></div>
+<div id="toast">sudo: permission denied</div>
 
-<section id="hero" class="dark">
-  <div class="orb o1"></div><div class="orb o2"></div>
-  <div class="wrap">
-    <div class="kicker rv in">Personal SWE stack · Dec 2026</div>
-    <h1><span>One login.</span> <span>One repo.</span> <span><em>No drift.</em></span></h1>
-    <p class="lede rv in" style="--i:6;margin-top:28px">A self-hosted engineering stack for 1 to 10 people.</p>
+<section id="hero">
+  <div class="prints" aria-hidden="true">
+    <i style="right:8%;top:10%;rotate:6deg" data-par="-120"></i>
+    <i style="right:24%;top:30%;rotate:-5deg" data-par="-60"></i>
+    <i style="right:3%;top:48%;rotate:-2deg" data-par="-180"></i>
   </div>
-  <div class="hint">scroll ↓</div>
+  <div class="wrap">
+    <div class="kicker">personal swe stack · dec 2026</div>
+    <h1 data-split><span class="ln">One login.</span><span class="ln">One repo.</span><span class="ln"><em>No drift.</em></span></h1>
+    <p class="lede" id="sub" style="margin-top:30px">A self-hosted engineering stack for 1 to 10 people.</p>
+  </div>
+  <div class="hint">scroll</div>
 </section>
 
-<section id="problem">
-  <div class="wrap">
-    <div class="kicker rv">The problem</div>
-    <h2 class="rv" style="--i:1">Same feature. <em>Two truths.</em></h2>
-    <div class="drift rv z" style="--i:2">
-      <div class="box tr">Tracker<small>says done</small></div>
-      <div class="gap"></div>
-      <div class="box cd">Code<small>does otherwise</small></div>
-    </div>
-    <div class="grid g2">
-      <div class="card rv l" style="--i:3"><h3>Tickets go stale</h3><p>Nobody updates them after merge.</p></div>
-      <div class="card rv r" style="--i:3"><h3>Specs live elsewhere</h3><p>Outside the repo, outside review.</p></div>
-      <div class="card rv l" style="--i:4"><h3>Docs lag</h3><p>Behind the code, always.</p></div>
-      <div class="card rv r" style="--i:4"><h3>Many logins</h3><p>Every tool has its own.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="principle" class="tint">
-  <div class="wrap">
-    <div class="kicker rv">Principle</div>
-    <h2 class="rv" style="--i:1">The repo is the <em>source of truth</em></h2>
-    <div class="grid g2">
-      <div class="grid g2">
-        <div class="card rv" style="--i:1"><h3>Specs</h3><p><code>specs/&lt;feature&gt;/</code> in md</p></div>
-        <div class="card rv" style="--i:2"><h3>Docs</h3><p><code>docs/</code> built to a site</p></div>
-        <div class="card rv" style="--i:3"><h3>Feature map</h3><p>markmap built from <code>specs/</code></p></div>
-        <div class="card rv" style="--i:4"><h3>Issues and PRs</h3><p>Forgejo, linked to code</p></div>
+<section id="problem" class="alt">
+  <div class="pin">
+    <div class="wrap">
+      <div class="kicker">the problem</div>
+      <h2>Same feature. <em>Two truths.</em></h2>
+      <div class="drift">
+        <div class="box tr" id="dA">Tracker<small>says done</small></div>
+        <div class="gap" id="dG"></div>
+        <div class="box cd" id="dB">Code<small>does otherwise</small></div>
       </div>
-      <div class="card dk rv r" style="--i:3">
-        <div class="label">Ground rules</div>
+      <div class="pains">
+        <div class="pn"><h3>Tickets go stale</h3><p class="small">Nobody updates them after merge.</p></div>
+        <div class="pn"><h3>Specs live elsewhere</h3><p class="small">Outside the repo, outside review.</p></div>
+        <div class="pn"><h3>Docs lag</h3><p class="small">Behind the code, always.</p></div>
+        <div class="pn"><h3>Many logins</h3><p class="small">Every tool has its own.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="principle">
+  <div class="wrap">
+    <div class="kicker">principle</div>
+    <h2 data-split>The repo is the source of truth</h2>
+    <div class="grid g2" style="align-items:center">
+      <div class="grid g2">
+        <div class="print sc" style="--rot:-3deg"><div class="window"><span>specs</span><span>01</span></div><h3>Specs</h3><p><code>specs/&lt;feature&gt;/</code> in md</p></div>
+        <div class="print sc" style="--rot:2.5deg"><div class="window"><span>docs</span><span>02</span></div><h3>Docs</h3><p><code>docs/</code> built to a site</p></div>
+        <div class="print sc" style="--rot:3deg"><div class="window"><span>map</span><span>03</span></div><h3>Feature map</h3><p>markmap built from <code>specs/</code></p></div>
+        <div class="print sc" style="--rot:-2deg"><div class="window"><span>work</span><span>04</span></div><h3>Issues and PRs</h3><p>Forgejo, linked to code</p></div>
+      </div>
+      <div class="slab rv">
+        <div class="label" style="margin-bottom:8px">ground rules</div>
         <ul class="tick"><li>Open source, self-hosted</li><li>Docker Compose or K8s</li><li>One Keycloak login</li><li>No paywalled core features</li></ul>
       </div>
     </div>
   </div>
 </section>
 
-<section id="stack">
-  <div class="wrap">
-    <div class="kicker rv">The stack</div>
-    <h2 class="rv" style="--i:1">Sketch to ship, <em>one login</em></h2>
-    <div class="login rv" style="--i:2"><b style="color:var(--orange)">Keycloak</b> · one login for every tool below</div>
-    <div class="pipe rv" style="--i:3" id="pipe">
-      <div class="st"><div class="label">Sketch</div><h3>draw.io</h3></div><div class="ar">→</div>
-      <div class="st"><div class="label">Design</div><h3>Penpot</h3></div><div class="ar">→</div>
-      <div class="st"><div class="label">Plan</div><h3>AFFiNE</h3></div><div class="ar">→</div>
-      <div class="st"><div class="label">Spec</div><h3>Spec Kit md</h3></div><div class="ar">→</div>
-      <div class="st"><div class="label">Code</div><h3>Forgejo</h3></div><div class="ar">→</div>
-      <div class="st"><div class="label">Ship</div><h3>Actions</h3></div>
+<section id="stack" class="alt">
+  <div class="pin">
+    <div class="head">
+      <div class="kicker">the stack</div>
+      <h2 style="margin-bottom:0;max-width:none">Sketch to ship, <em>one login</em></h2>
     </div>
-    <div class="grid g3">
-      <div class="card mint rv" style="--i:4"><h3 style="color:var(--teal)">Docs</h3>Sveltepress site</div>
-      <div class="card mint rv" style="--i:5"><h3 style="color:var(--teal)">Drift check</h3>Script in Actions</div>
-      <div class="card mint rv" style="--i:6"><h3 style="color:var(--teal)">Runs on</h3>Docker Compose</div>
+    <div class="login"><b style="color:var(--accent)">Keycloak</b> <span class="muted">· one login for every tool below</span></div>
+    <div class="track" id="track">
+      <div class="print" style="--rot:-2deg"><div class="window"><span>sketch</span><span>01</span></div><h3>draw.io</h3><p class="small" style="color:#6b655b">free-hand diagrams</p></div><div class="arrow">→</div>
+      <div class="print" style="--rot:1.5deg"><div class="window"><span>design</span><span>02</span></div><h3>Penpot</h3><p class="small" style="color:#6b655b">Figma-class design</p></div><div class="arrow">→</div>
+      <div class="print" style="--rot:-1deg"><div class="window"><span>plan</span><span>03</span></div><h3>AFFiNE</h3><p class="small" style="color:#6b655b">docs, canvas, kanban</p></div><div class="arrow">→</div>
+      <div class="print" style="--rot:2.5deg"><div class="window"><span>spec</span><span>04</span></div><h3>Spec Kit md</h3><p class="small" style="color:#6b655b">scope lives in the repo</p></div><div class="arrow">→</div>
+      <div class="print" style="--rot:-2.5deg"><div class="window"><span>code</span><span>05</span></div><h3>Forgejo</h3><p class="small" style="color:#6b655b">git, issues, boards</p></div><div class="arrow">→</div>
+      <div class="print" style="--rot:1deg"><div class="window"><span>ship</span><span>06</span></div><h3>Actions</h3><p class="small" style="color:#6b655b">CI and deploy</p></div>
     </div>
-    <p class="small rv" style="margin-top:14px">Tools without their own login sit behind oauth2-proxy.</p>
+    <div class="extras"><span><b>docs</b> Sveltepress site</span><span><b>drift check</b> script in Actions</span><span><b>runs on</b> Docker Compose</span><span>tools without a login sit behind oauth2-proxy</span></div>
   </div>
 </section>
 
-<section id="forgejo" class="dark">
-  <div class="wrap grid g2" style="align-items:center">
+<section id="forgejo">
+  <div class="wrap grid g2" style="align-items:center;gap:60px">
     <div>
-      <div class="kicker rv">Code, CI and tracking</div>
-      <h2 class="rv" style="--i:1">Forgejo <em>+ Actions</em></h2>
-      <p class="lede rv" style="--i:2">Git, CI, issues and project boards in one app. Paywall: none.</p>
+      <div class="kicker">code, ci and tracking</div>
+      <h2 data-split>Forgejo + Actions</h2>
+      <p class="lede rv">Git, CI, issues and project boards in one app. Paywall: none.</p>
     </div>
     <div>
-      <ul class="tick rv r" style="--i:2"><li>Light: one container plus a runner</li><li>Actions-compatible CI</li><li>Assignees, milestones, labels, PR links</li><li>Keycloak via built-in OIDC</li></ul>
-      <div class="card dk rv r" style="--i:3;margin-top:16px;background:#ffffff10"><div class="label">Alternatives</div>
-        <p><b>Gitea:</b> gates audit log, 2FA, SAML in Enterprise.<br><b>GitLab CE:</b> heavy. Epics and group sync paid.</p></div>
+      <ul class="tick rv"><li>Light: one container plus a runner</li><li>Actions-compatible CI</li><li>Assignees, milestones, labels, PR links</li><li>Keycloak via built-in OIDC</li></ul>
+      <div class="slab rv" style="margin-top:22px"><div class="label">alternatives</div>
+        <p class="small" style="margin-top:6px"><b style="color:var(--text)">Gitea:</b> gates audit log, 2FA, SAML in Enterprise.<br><b style="color:var(--text)">GitLab CE:</b> heavy. Epics and group sync paid.</p></div>
     </div>
   </div>
 </section>
 
-<section id="docs" class="tint">
+<section id="docs" class="alt">
   <div class="wrap">
-    <div class="kicker rv">Specs and docs</div>
-    <h2 class="rv" style="--i:1">Plain markdown in, <em>site out</em></h2>
-    <div class="pipe rv" style="--i:2">
-      <div class="st"><h3>Write</h3><p class="small">md in <code>docs/</code> and <code>specs/</code></p></div><div class="ar">→</div>
-      <div class="st"><h3>Copy + build</h3><p class="small">CI copies to <code>src/routes</code></p></div><div class="ar">→</div>
-      <div class="st"><h3>Serve</h3><p class="small">nginx + oauth2-proxy</p></div>
+    <div class="kicker">specs and docs</div>
+    <h2 data-split>Plain markdown in, site out</h2>
+    <div class="grid g3" style="margin-bottom:40px">
+      <div class="print sc" style="--rot:-2deg"><div class="window"><span>write</span><span>01</span></div><p>Plain md in <code>docs/</code> and <code>specs/</code></p></div>
+      <div class="print sc" style="--rot:1.5deg"><div class="window"><span>build</span><span>02</span></div><p>CI copies into <code>src/routes</code>, builds</p></div>
+      <div class="print sc" style="--rot:-1deg"><div class="window"><span>serve</span><span>03</span></div><p>nginx behind oauth2-proxy</p></div>
     </div>
     <div class="grid g2">
-      <div class="card rv l" style="--i:3"><div class="label">Why Sveltepress</div><ul class="tick"><li>Svelte, matches the app stack</li><li>Static files, cheap to host</li><li>markmap and Mermaid via small components</li></ul></div>
-      <div class="card rv r" style="--i:3"><div class="label">Alternatives</div><ul class="tick"><li><b>VitePress:</b> reads <code>docs/</code> as is</li><li><b>MkDocs Material:</b> maintenance only to May 2027</li></ul></div>
+      <div class="slab rv"><div class="label">why sveltepress</div><ul class="tick" style="margin-top:8px"><li>Svelte, matches the app stack</li><li>Static files, cheap to host</li><li>markmap and Mermaid via small components</li></ul></div>
+      <div class="slab rv"><div class="label">alternatives</div><ul class="tick" style="margin-top:8px"><li><b>VitePress:</b> reads <code>docs/</code> as is</li><li><b>MkDocs Material:</b> maintenance only to May 2027</li></ul></div>
     </div>
   </div>
 </section>
 
 <section id="plan">
   <div class="wrap">
-    <div class="kicker rv">Plan and design</div>
-    <h2 class="rv" style="--i:1">Three tools, <em>no paywall</em></h2>
+    <div class="kicker">plan and design</div>
+    <h2 data-split>Three tools, no paywall</h2>
     <div class="grid g3">
-      <div class="card rv" style="--i:1"><div class="label">Plan and notes</div><h3>AFFiNE</h3><ul class="tick"><li>Docs, canvas, kanban</li><li>Free up to 10 seats</li><li>No assignees: dev work goes to Forgejo</li></ul><p class="small">Alt: BookStack, Excalidraw</p></div>
-      <div class="card rv" style="--i:2"><div class="label">Design</div><h3>Penpot</h3><ul class="tick"><li>Figma-class, open source</li><li>OIDC and LDAP built in</li><li>No paywall found</li></ul><p class="small">Alt: Graphite, Quant-UX</p></div>
-      <div class="card rv" style="--i:3"><div class="label">Diagrams</div><h3>Mermaid + draw.io</h3><ul class="tick"><li>Mermaid: text in git, reviewed in PRs</li><li>draw.io: free-hand, behind oauth2-proxy</li></ul><p class="small">Alt: D2, LikeC4, Excalidraw</p></div>
+      <div class="print sc" style="--rot:-2deg"><div class="window"><span>plan and notes</span></div><h3>AFFiNE</h3><ul class="tick"><li>Docs, canvas, kanban</li><li>Free up to 10 seats</li><li>No assignees: dev work goes to Forgejo</li></ul><p class="small" style="margin-top:8px;color:#6b655b">Alt: BookStack, Excalidraw</p></div>
+      <div class="print sc" style="--rot:1.5deg"><div class="window"><span>design</span></div><h3>Penpot</h3><ul class="tick"><li>Figma-class, open source</li><li>OIDC and LDAP built in</li><li>No paywall found</li></ul><p class="small" style="margin-top:8px;color:#6b655b">Alt: Graphite, Quant-UX</p></div>
+      <div class="print sc" style="--rot:-1deg"><div class="window"><span>diagrams</span></div><h3>Mermaid + draw.io</h3><ul class="tick"><li>Mermaid: text in git, reviewed in PRs</li><li>draw.io: free-hand, behind oauth2-proxy</li></ul><p class="small" style="margin-top:8px;color:#6b655b">Alt: D2, LikeC4, Excalidraw</p></div>
     </div>
   </div>
 </section>
 
-<section id="sso" class="tint">
+<section id="sso" class="alt">
   <div class="wrap">
-    <div class="kicker rv">SSO and paywall check</div>
-    <h2 class="rv" style="--i:1">Every login through <em>Keycloak</em></h2>
-    <div class="grid g2" style="align-items:start">
+    <div class="kicker">sso and paywall check</div>
+    <h2 data-split>Every login through Keycloak</h2>
+    <div class="grid g2" style="gap:50px;align-items:start">
       <table>
-        <tr class="rv"><th>Tool</th><th>Paywall</th><th>Keycloak login</th></tr>
-        <tr class="rv" style="--i:1"><td>Keycloak</td><td>None</td><td>Is the login</td></tr>
-        <tr class="rv" style="--i:2"><td>Forgejo</td><td>None</td><td>Built-in OIDC</td></tr>
-        <tr class="rv" style="--i:3"><td>AFFiNE</td><td><b>Free to 10 seats</b></td><td>Built-in OIDC</td></tr>
-        <tr class="rv" style="--i:4"><td>Penpot</td><td>None found</td><td>Built-in OIDC</td></tr>
-        <tr class="rv" style="--i:5"><td>draw.io</td><td>None</td><td>oauth2-proxy</td></tr>
-        <tr class="rv" style="--i:6"><td>Docs site</td><td>None</td><td>oauth2-proxy</td></tr>
+        <tr><th>Tool</th><th>Paywall</th><th>Keycloak login</th></tr>
+        <tr class="row"><td>Keycloak</td><td>None</td><td>Is the login</td></tr>
+        <tr class="row"><td>Forgejo</td><td>None</td><td>Built-in OIDC</td></tr>
+        <tr class="row"><td>AFFiNE</td><td><b style="color:var(--accent)">Free to 10 seats</b></td><td>Built-in OIDC</td></tr>
+        <tr class="row"><td>Penpot</td><td>None found</td><td>Built-in OIDC</td></tr>
+        <tr class="row"><td>draw.io</td><td>None</td><td>oauth2-proxy</td></tr>
+        <tr class="row"><td>Docs site</td><td>None</td><td>oauth2-proxy</td></tr>
       </table>
-      <div class="card peach rv r" style="--i:3">
-        <div class="label" style="color:var(--red)">Ruled out</div>
-        <ul class="out" style="padding:0;margin-top:8px"><li>Plane CE: SSO paid</li><li>OpenProject: SSO add-on</li><li>Docmost: SSO in Business</li><li>Planka: OIDC moved to Pro</li><li>Outline: BSL licence</li></ul>
+      <div>
+        <div class="label" style="margin-bottom:8px">ruled out</div>
+        <ul class="out">
+          <li class="row"><span data-scramble>Plane CE: SSO paid</span></li>
+          <li class="row"><span data-scramble>OpenProject: SSO add-on</span></li>
+          <li class="row"><span data-scramble>Docmost: SSO in Business</span></li>
+          <li class="row"><span data-scramble>Planka: OIDC moved to Pro</span></li>
+          <li class="row"><span data-scramble>Outline: BSL licence</span></li>
+        </ul>
       </div>
     </div>
   </div>
@@ -248,72 +282,146 @@ tr.rv td{background:#fff}
 
 <section id="drift-prevent">
   <div class="wrap">
-    <div class="kicker rv">How drift is prevented</div>
-    <h2 class="rv" style="--i:1">The repo holds scope. <em>The tracker holds work in flight.</em></h2>
-    <div class="loop rv" style="--i:2;margin-top:34px">
-      <div class="card" style="--i:0"><h3>Specs hold scope</h3><p>One spec.md per feature. Each requirement gets an FR ID.</p></div>
-      <div class="card" style="--i:1"><h3>Issues come from specs</h3><p>CI opens one Forgejo issue per spec.</p></div>
-      <div class="card" style="--i:2"><h3>PRs close issues</h3><p><code>Closes #N</code> required. Code and tests tagged with the FR ID.</p></div>
-      <div class="card bad" style="--i:3"><h3 style="color:var(--red)">CI fails on drift</h3><p>FR with no code, tag to a missing FR, issue with no spec.</p></div>
+    <div class="kicker">how drift is prevented</div>
+    <h2 data-split>The repo holds scope. The tracker holds work in flight.</h2>
+    <div class="loop" id="loop">
+      <div class="rail"><i id="rail"></i></div>
+      <div class="step" data-n="1"><h3>Specs hold scope</h3><p class="muted">One spec.md per feature. Each requirement gets an FR ID.</p></div>
+      <div class="step" data-n="2"><h3>Issues come from specs</h3><p class="muted">CI opens one Forgejo issue per spec.</p></div>
+      <div class="step" data-n="3"><h3>PRs close issues</h3><p class="muted"><code>Closes #N</code> required. Code and tests tagged with the FR ID.</p></div>
+      <div class="step fail" data-n="4"><h3>CI fails on drift</h3><p class="muted">FR with no code, tag to a missing FR, issue with no spec.</p></div>
     </div>
-    <p class="small rv" style="margin-top:20px">Feature map: markmap generated from <code>specs/</code> plus issue state. Never hand-kept.</p>
+    <p class="small rv">Feature map: markmap generated from <code>specs/</code> plus issue state. Never hand-kept.</p>
   </div>
 </section>
 
-<section id="deploy" class="dark">
-  <div class="wrap grid g2" style="align-items:center">
+<section id="deploy" class="alt">
+  <div class="wrap grid g2" style="align-items:center;gap:60px">
     <div>
-      <div class="kicker rv">Deploy</div>
-      <h2 class="rv" style="--i:1">Docker Compose on <em>one host</em></h2>
-      <ul class="tick rv" style="--i:2"><li><b>One compose file.</b> All services, one host.</li><li><b>Login first.</b> Keycloak goes up before anything else.</li><li><b>Grows later.</b> Same tools on K8s with Helm.</li></ul>
+      <div class="kicker">deploy</div>
+      <h2 data-split>Docker Compose on one host</h2>
+      <ul class="tick rv"><li><b>One compose file.</b> All services, one host.</li><li><b>Login first.</b> Keycloak goes up before anything else.</li><li><b>Grows later.</b> Same tools on K8s with Helm.</li></ul>
     </div>
-    <div class="stack">
-      <div class="layer rv z" style="--i:5"><span><b>5</b> Docs site</span><span class="small">built by Actions</span></div>
-      <div class="layer rv z" style="--i:4"><span><b>4</b> Penpot + draw.io</span></div>
-      <div class="layer rv z" style="--i:3"><span><b>3</b> AFFiNE</span><span class="small">notes, planning</span></div>
-      <div class="layer rv z" style="--i:2"><span><b>2</b> Forgejo + runner</span></div>
-      <div class="layer rv z" style="--i:1;border-color:var(--orange)"><span><b>1</b> Keycloak + oauth2-proxy</span><span class="small">first</span></div>
+    <div class="layers" id="layers">
+      <div class="layer"><span><b>5</b>Docs site</span><span class="small">built by Actions</span></div>
+      <div class="layer"><span><b>4</b>Penpot + draw.io</span></div>
+      <div class="layer"><span><b>3</b>AFFiNE</span><span class="small">notes, planning</span></div>
+      <div class="layer"><span><b>2</b>Forgejo + runner</span></div>
+      <div class="layer first"><span><b>1</b>Keycloak + oauth2-proxy</span><span class="small">first</span></div>
     </div>
   </div>
 </section>
 
-<section id="next" class="dark" style="background:#0c0e12">
+<section id="next">
   <div class="wrap">
-    <div class="kicker rv">Next</div>
-    <h2 class="rv" style="--i:1">Three steps</h2>
+    <div class="kicker">next</div>
+    <h2 data-split>Three steps</h2>
     <ol class="steps">
-      <li class="rv" style="--i:2"><b>Host:</b> pick the machine for the compose stack</li>
-      <li class="rv" style="--i:3"><b>Compose file:</b> write it, start with Keycloak</li>
-      <li class="rv" style="--i:4"><b>Docs site:</b> test the Sveltepress copy step</li>
+      <li><b>Host:</b> pick the machine for the compose stack</li>
+      <li><b>Compose file:</b> write it, start with Keycloak</li>
+      <li><b>Docs site:</b> test the Sveltepress copy step</li>
     </ol>
   </div>
 </section>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-const secs=[...document.querySelectorAll('section')];
-const dots=document.getElementById('dots');
-secs.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.title=s.id;dots.append(a)});
-const io=new IntersectionObserver(es=>es.forEach(e=>{
-  if(e.isIntersecting){e.target.classList.add('in');
-    dots.children[secs.indexOf(e.target)]?.classList.add('on');
-    [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===secs.indexOf(e.target)));}
-}),{threshold:.35});
-secs.forEach(s=>io.observe(s));
-// reveal items individually too (tall sections)
-const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.rv').forEach(el=>rio.observe(el));
-// scroll progress
-const bar=document.getElementById('bar');
-addEventListener('scroll',()=>{bar.style.transform='scaleX('+scrollY/(document.documentElement.scrollHeight-innerHeight)+')'},{passive:true});
-// pipeline highlight sweep
-const st=[...document.querySelectorAll('#pipe .st')];let k=0;
-setInterval(()=>{st.forEach((s,i)=>s.classList.toggle('hot',i===k));k=(k+1)%st.length},900);
-// keyboard
-addEventListener('keydown',e=>{
-  const cur=secs.findIndex(s=>s.getBoundingClientRect().bottom>innerHeight/2);
-  if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();secs[Math.min(cur+1,secs.length-1)].scrollIntoView({behavior:'smooth'})}
-  if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();secs[Math.max(cur-1,0)].scrollIntoView({behavior:'smooth'})}
+(()=>{
+const $=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const secs=$('section');
+document.getElementById('ft').textContent=String(secs.length).padStart(2,'0');
+if(reduce||!window.gsap){ $('.rv,.print').forEach(e=>e.style.opacity=1); document.getElementById('cur').remove(); $('.step').forEach(s=>s.classList.add('on')); $('.steps li').forEach(l=>l.classList.add('in')); return; }
+
+gsap.registerPlugin(ScrollTrigger);
+
+/* Lenis + ScrollTrigger sync (awwwards-animations: smooth scroll) */
+const lenis=new Lenis({lerp:.1,duration:1.2,smoothWheel:true});
+lenis.on('scroll',ScrollTrigger.update);
+gsap.ticker.add(t=>lenis.raf(t*1000));
+gsap.ticker.lagSmoothing(0);
+
+/* progress bar + frame counter */
+const bar=document.getElementById('bar'),fn=document.getElementById('fn');
+ScrollTrigger.create({start:0,end:'max',onUpdate:s=>gsap.set(bar,{scaleX:s.progress})});
+
+/* split text: chars rise with rotateX (text-character reveal) */
+function split(el){
+  const walk=n=>{ if(n.nodeType===3){ const f=document.createDocumentFragment(); n.textContent.split(/( )/).forEach(w=>{ if(w===' '||w===''){if(w)f.append(' ');return;} const wd=document.createElement('span'); wd.style.cssText='display:inline-block;white-space:nowrap'; [...w].forEach(c=>{const s=document.createElement('span'); s.className='ch'; s.textContent=c; wd.append(s);}); f.append(wd); }); n.replaceWith(f); } else [...n.childNodes].forEach(walk); };
+  walk(el);
+}
+$('[data-split]').forEach(el=>{
+  split(el);
+  const chars=$('.ch',el);
+  const hero=el.closest('#hero');
+  const vars={yPercent:110,rotateX:-80,opacity:0,stagger:{each:.018},duration:1,ease:'power4.out',transformOrigin:'0 100%'};
+  if(hero) gsap.from(chars,{...vars,delay:.2,stagger:.03});
+  else gsap.from(chars,{...vars,scrollTrigger:{trigger:el,start:'top 85%'}});
 });
+gsap.from('#sub',{opacity:0,y:20,duration:1,delay:1.3,ease:'power3.out'});
+
+/* hero parallax: prints drift up, title fades */
+$('#hero [data-par]').forEach(p=>gsap.to(p,{y:+p.dataset.par,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}}));
+gsap.from('#hero .prints i',{y:200,opacity:0,rotate:0,stagger:.15,duration:1.4,ease:'power3.out',delay:.4});
+gsap.to('#hero .wrap',{yPercent:30,opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+
+/* generic reveals */
+$('.rv').forEach(e=>gsap.from(e,{y:36,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 88%'}}));
+/* prints: scattered in, then settle into their tilt (CSS rotate is separate from GSAP transform) */
+$('.print.sc').forEach((e,i)=>gsap.from(e,{y:90,opacity:0,duration:1,delay:(i%4)*.08,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 90%'}}));
+$('.row').forEach((e,i)=>gsap.from(e,{x:-30,opacity:0,duration:.7,ease:'power3.out',delay:(i%6)*.05,scrollTrigger:{trigger:e,start:'top 92%'}}));
+
+/* problem: pinned scrub, tracker and code drift apart */
+const gapEl=document.getElementById('dG');
+const tl=gsap.timeline({scrollTrigger:{trigger:'#problem',start:'top top',end:'+=120%',pin:'#problem .pin',scrub:1}});
+tl.to('#dA',{x:-60},0).to('#dB',{x:60},0).to(gapEl,{width:240,'--x':1},0)
+  .from(".pains .pn",{opacity:0,y:30,stagger:.2},0.2);
+
+/* stack: pinned horizontal scroll through the pipeline */
+const track=document.getElementById('track');
+gsap.to(track,{x:()=>-(track.scrollWidth-innerWidth+innerWidth*.08),ease:'none',
+  scrollTrigger:{trigger:'#stack',start:'top top',end:()=>'+='+track.scrollWidth,pin:'#stack .pin',scrub:1,invalidateOnRefresh:true}});
+
+/* loop: rail draws with scroll, steps light up */
+gsap.to('#rail',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#loop',start:'top 70%',end:'bottom 60%',scrub:true}});
+$('.step').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 70%',onEnter:()=>s.classList.add('on'),onLeaveBack:()=>s.classList.remove('on')}));
+
+/* deploy: layers stack up from the bottom, Keycloak first */
+const layers=$('#layers .layer').reverse();
+gsap.from(layers,{y:70,opacity:0,stagger:.18,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'#layers',start:'top 80%'}});
+
+/* next: rules draw in */
+$('.steps li').forEach((l,i)=>gsap.from(l,{x:-40,opacity:0,duration:.9,delay:i*.1,ease:'power3.out',scrollTrigger:{trigger:l,start:'top 90%',onEnter:()=>l.classList.add('in')}}));
+
+/* scramble text (text-effects): ruled-out items */
+const glyphs='abcdefghijklmnopqrstuvwxyz0123456789:+';
+$('[data-scramble]').forEach(el=>{
+  const final=el.textContent;
+  ScrollTrigger.create({trigger:el,start:'top 92%',once:true,onEnter:()=>{
+    const o={p:0};
+    gsap.to(o,{p:1,duration:1.1,ease:'none',onUpdate:()=>{
+      const n=Math.floor(o.p*final.length);
+      el.textContent=final.slice(0,n)+[...final.slice(n)].map(c=>c===' '?' ':glyphs[Math.random()*glyphs.length|0]).join('');
+    },onComplete:()=>el.textContent=final});
+  }});
+});
+
+/* custom cursor: lerped ring, grows on prints */
+const cur=document.getElementById('cur'),pos={x:0,y:0,cx:0,cy:0};
+addEventListener('mousemove',e=>{pos.x=e.clientX;pos.y=e.clientY;cur.style.opacity=1});
+gsap.ticker.add(()=>{pos.cx+=(pos.x-pos.cx)*.18;pos.cy+=(pos.y-pos.cy)*.18;cur.style.transform=`translate(${pos.cx}px,${pos.cy}px)`});
+document.addEventListener('mouseover',e=>cur.classList.toggle('big',!!e.target.closest('.print,a')));
+
+/* easter egg from DESIGN.md: type "sudo" */
+let buf='';const toast=document.getElementById('toast');
+addEventListener('keydown',e=>{buf=(buf+e.key).slice(-4);if(buf==='sudo'){gsap.fromTo(toast,{y:30,opacity:0},{y:0,opacity:1,duration:.4,yoyo:true,repeat:1,repeatDelay:1.6,xPercent:0})}});
+
+/* frame counter: created last so pin spacers are already accounted for */
+secs.forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 55%',onToggle:t=>t.isActive&&(fn.textContent=String(i+1).padStart(2,'0'))}));
+addEventListener('load',()=>ScrollTrigger.refresh());
+})();
 </script>
 </body>
 </html>
