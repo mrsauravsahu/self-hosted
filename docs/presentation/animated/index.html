@@ -18,7 +18,7 @@
 *{box-sizing:border-box;margin:0}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
-body{font:400 16px/1.7 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);color:var(--text);overflow-x:hidden}
+body{font:400 clamp(13px,2.1vh,16px)/1.55 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);color:var(--text);overflow-x:hidden}
 code{color:var(--accent);font-size:.92em}
 .print code{color:#7a5a1e}
 b,strong{font-weight:600}
@@ -36,14 +36,15 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;back
 @media(hover:none){#cur{display:none}}
 #toast{position:fixed;left:50%;bottom:40px;translate:-50% 0;background:var(--mat);color:var(--ink);padding:10px 18px;border-radius:4px;font-size:13px;opacity:0;z-index:80;pointer-events:none}
 /* layout */
-section{position:relative;padding:14vh 8vw;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+html,body{max-width:100vw}
+section{position:relative;padding:7vh 6vw;height:100vh;width:100vw;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 section.alt{background:var(--surface)}
 .wrap{max-width:72rem;margin:0 auto;width:100%}
-.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.kicker{font-size:clamp(10px,1.6vh,12px);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:2vh;display:flex;gap:10px;align-items:center}
 .kicker:before{content:"";width:28px;height:1px;background:var(--accent-dim)}
-h1{font-weight:600;font-size:clamp(2.6rem,8.6vw,7.6rem);line-height:1;letter-spacing:-.04em}
-h2{font-weight:600;font-size:clamp(1.8rem,4.4vw,3.4rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:34px;max-width:20ch}
-h3{font-weight:600;font-size:1.05rem;margin-bottom:6px}
+h1{font-weight:600;font-size:clamp(2.4rem,min(8.6vw,15vh),7.6rem);line-height:1;letter-spacing:-.04em}
+h2{font-weight:600;font-size:clamp(1.4rem,min(4.2vw,6.4vh),3.2rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:3.4vh;max-width:26ch}
+h3{font-weight:600;font-size:clamp(.9rem,2.2vh,1.05rem);margin-bottom:.6vh}
 p.lede{font-size:clamp(1rem,1.6vw,1.3rem);color:var(--muted);max-width:42ch}
 .muted{color:var(--muted)}
 .small{font-size:.8rem;color:var(--muted)}
@@ -51,83 +52,88 @@ p.lede{font-size:clamp(1rem,1.6vw,1.3rem);color:var(--muted);max-width:42ch}
 .ch{display:inline-block;will-change:transform}
 .ln{overflow:hidden;display:block;padding-bottom:.08em}
 /* prints (polaroid tiles) */
-.grid{display:grid;gap:26px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.print{background:linear-gradient(155deg,#f3efe8,var(--mat));color:var(--ink);padding:20px 20px 30px;border-radius:3px;
+.grid{display:grid;gap:clamp(12px,2.6vh,26px)}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.print{background:linear-gradient(155deg,#f3efe8,var(--mat));color:var(--ink);padding:clamp(10px,2vh,20px) clamp(12px,1.6vw,20px) clamp(14px,3vh,30px);border-radius:3px;
   box-shadow:0 14px 34px #000a,inset 0 0 0 1px #fff6;rotate:var(--rot,0deg);transition:rotate .35s var(--ease),scale .35s var(--ease),box-shadow .35s;position:relative}
 .print:hover{rotate:0deg;scale:1.05;z-index:5;box-shadow:0 24px 50px #000c}
 .print .label{color:#6b655b}
-.print p,.print li{color:#3b3731;font-size:.9rem}
+.print p,.print li{color:#3b3731;font-size:clamp(.74rem,1.9vh,.9rem)}
 .print h3{color:var(--ink)}
-.print .window{background:var(--ink);color:var(--accent);border-radius:2px;padding:12px;margin-bottom:14px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between}
-.slab{background:var(--surface-alt);border:1px solid var(--border);border-radius:6px;padding:22px 24px}
+.print .window{background:var(--ink);color:var(--accent);border-radius:2px;padding:clamp(6px,1.4vh,12px) 12px;margin-bottom:1.6vh;font-size:clamp(.62rem,1.6vh,.78rem);letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between}
+.slab{background:var(--surface-alt);border:1px solid var(--border);border-radius:6px;padding:clamp(12px,2.4vh,22px) clamp(14px,1.8vw,24px)}
 .alt .slab{background:var(--bg)}
 ul.tick{list-style:none;padding:0}
-ul.tick li{padding:5px 0 5px 26px;position:relative}
-ul.tick li:before{content:"";position:absolute;left:0;top:16px;width:14px;height:1px;background:var(--accent)}
+ul.tick li{padding:.5vh 0 .5vh 26px;position:relative}
+ul.tick li:before{content:"";position:absolute;left:0;top:1.9vh;width:14px;height:1px;background:var(--accent)}
+/* logos */
+.logo{display:inline-block;height:clamp(18px,3.6vh,32px);width:auto;vertical-align:middle;margin-right:10px;flex:none}
+.print .logo{display:inline-block;margin:0 10px 1vh 0;height:clamp(22px,4.6vh,40px)}
+.window .logo{display:none}
+td .logo,.layer .logo{height:clamp(14px,2.4vh,20px);margin-right:10px}
+.h2logo{height:clamp(26px,5.4vh,48px);margin-right:16px}
+.sep{display:inline-flex;align-items:center}
 /* hero */
-#hero{min-height:100vh;justify-content:flex-end;padding-bottom:16vh;overflow:hidden}
+#hero{justify-content:flex-end;padding-bottom:14vh}
 #hero .prints{position:absolute;inset:0;pointer-events:none}
 #hero .prints i{position:absolute;width:clamp(120px,15vw,210px);aspect-ratio:3/3.6;background:linear-gradient(155deg,#f3efe8,var(--mat));border-radius:3px;box-shadow:0 20px 40px #000c;opacity:.9}
 #hero .prints i:after{content:"";position:absolute;inset:9% 9% 24% 9%;background:linear-gradient(135deg,#1d1b18,#0f0e0d 60%,var(--accent-dim))}
-.hint{position:absolute;bottom:26px;right:8vw;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.hint:after{content:"";display:block;width:1px;height:46px;background:var(--accent);margin:10px auto 0;transform-origin:top;animation:tick 2s ease-in-out infinite}
+.hint{position:absolute;bottom:2vh;right:6vw;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hint:after{content:"";display:block;width:1px;height:5vh;background:var(--accent);margin:1vh auto 0;transform-origin:top;animation:tick 2s ease-in-out infinite}
 @keyframes tick{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 /* drift (pinned) */
 #problem{padding:0;display:block}
-#problem .pin{height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 8vw}
-.drift{display:flex;align-items:center;justify-content:center;gap:0;margin:20px 0 36px}
-.drift .box{padding:26px 38px;min-width:190px;text-align:center;border-radius:3px}
+#problem .pin{height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 6vw}
+.drift{display:flex;align-items:center;justify-content:center;gap:0;margin:2vh 0 4vh}
+.drift .box{padding:clamp(14px,3.4vh,26px) clamp(16px,3vw,38px);min-width:min(190px,28vw);text-align:center;border-radius:3px}
 .drift .tr{background:var(--surface-alt);border:1px solid var(--border)}
 .drift .cd{background:var(--mat);color:var(--ink)}
 .drift small{display:block;font-size:.75rem;opacity:.65}
 .drift .gap{height:1px;width:40px;background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 12px);position:relative}
 .drift .gap:after{content:"✕";position:absolute;left:50%;top:-12px;transform:translateX(-50%);color:var(--accent);opacity:var(--x,0)}
-.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:16px}
 .pains div{border-top:1px solid var(--border);padding-top:12px}
 /* horizontal stack */
 #stack{padding:0;display:block;overflow:hidden}
-#stack .pin{height:100vh;display:flex;flex-direction:column;justify-content:center;gap:28px}
-#stack .head{padding:0 8vw}
-.login{margin:0 8vw;border:1px solid var(--accent-dim);padding:14px 20px;border-radius:3px;position:relative;overflow:hidden}
+#stack .pin{height:100vh;display:flex;flex-direction:column;justify-content:center;gap:3vh}
+#stack .head{padding:0 6vw}
+.login{margin:0 6vw;border:1px solid var(--accent-dim);padding:1.6vh 20px;border-radius:3px;position:relative;overflow:hidden}
 .login:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#d9a44122 50%,transparent 70%);transform:translateX(-100%);animation:shine 4s infinite}
 @keyframes shine{60%,100%{transform:translateX(100%)}}
-.track{display:flex;gap:30px;padding:10px 8vw 10px;width:max-content}
-.track .print{width:clamp(210px,22vw,270px);flex:none}
-.track .print h3{font-size:1.4rem;margin-top:6px}
+.track{display:flex;gap:30px;padding:10px 6vw;width:max-content}
+.track .print{width:clamp(190px,min(22vw,34vh),270px);flex:none}
+.track .print h3{font-size:clamp(1rem,3vh,1.4rem);margin-top:.6vh}
 .track .arrow{align-self:center;color:var(--accent);font-size:1.6rem;flex:none}
-.extras{margin:0 8vw;display:flex;gap:28px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.extras{margin:0 6vw;display:flex;gap:28px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
 .extras b{color:var(--accent)}
 /* table */
-table{border-collapse:collapse;width:100%;font-size:.9rem}
-th{text-align:left;font-weight:400;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--accent-dim)}
-td{padding:12px 14px;border-bottom:1px solid var(--border)}
+table{border-collapse:collapse;width:100%;font-size:clamp(.74rem,1.9vh,.9rem)}
+th{text-align:left;font-weight:400;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:1.2vh 14px;border-bottom:1px solid var(--accent-dim)}
+td{padding:1.3vh 14px;border-bottom:1px solid var(--border)}
 .out{list-style:none;padding:0}
-.out li{padding:7px 0;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--accent-dim)}
+.out li{padding:1vh 0;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--accent-dim)}
 .out li span{text-decoration:none;display:inline-block;color:var(--text)}
 /* loop */
 .loop{position:relative;padding-left:54px;max-width:46rem}
 .loop .rail{position:absolute;left:15px;top:6px;bottom:6px;width:1px;background:var(--border)}
 .loop .rail i{position:absolute;inset:0;background:var(--accent);transform-origin:top;transform:scaleY(0)}
-.step{position:relative;padding:0 0 38px;opacity:.35;transition:opacity .5s}
+.step{position:relative;padding:0 0 3vh;opacity:.35;transition:opacity .5s}
 .step.on{opacity:1}
 .step:before{content:attr(data-n);position:absolute;left:-54px;top:0;width:31px;height:31px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:grid;place-items:center;font-size:.8rem;color:var(--muted);transition:.4s}
 .step.on:before{border-color:var(--accent);color:var(--bg);background:var(--accent)}
 .step.fail h3{color:var(--accent)}
 /* deploy */
-.layers{display:flex;flex-direction:column;gap:8px}
-.layer{display:flex;justify-content:space-between;gap:14px;padding:14px 20px;border:1px solid var(--border);background:var(--bg);border-radius:3px}
+.layers{display:flex;flex-direction:column;gap:1vh}
+.layer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:1.8vh 20px;border:1px solid var(--border);background:var(--bg);border-radius:3px}
 .layer b{color:var(--accent);margin-right:8px}
 .layer.first{border-color:var(--accent-dim)}
-/* next */
-.steps{list-style:none;padding:0;counter-reset:n}
-.steps li{counter-increment:n;font-size:clamp(1.1rem,2.4vw,1.9rem);padding:22px 0 22px 70px;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
-.steps li:before{content:counter(n,decimal-leading-zero);position:absolute;left:0;color:var(--accent);font-size:.9rem;top:34px}
-.steps b{color:var(--accent)}
-.steps li:after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
-.steps li.in:after{transform:scaleX(1)}
-@media(max-width:700px){#frame{display:none}.drift .box{min-width:120px;padding:18px}}
+#principle .grid.g2{grid-template-columns:1fr}
+#principle .grid.g2 .grid.g2{grid-template-columns:repeat(4,1fr)}
+#principle .slab ul{display:grid;grid-template-columns:repeat(4,1fr);gap:0 20px}
+@media(max-width:700px){section:not(#problem):not(#stack){height:auto;min-height:100vh;overflow:visible;padding:9vh 6vw}
+#principle .grid.g2 .grid.g2{grid-template-columns:1fr 1fr}#principle .slab ul{grid-template-columns:1fr}
+#frame{display:none}.g2,.g3{grid-template-columns:1fr}.drift .box{min-width:120px;padding:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -196,14 +202,14 @@ td{padding:12px 14px;border-bottom:1px solid var(--border)}
       <div class="kicker">the stack</div>
       <h2 style="margin-bottom:0;max-width:none">Sketch to ship, <em>one login</em></h2>
     </div>
-    <div class="login"><b style="color:var(--accent)">Keycloak</b> <span class="muted">· one login for every tool below</span></div>
+    <div class="login"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/keycloak/d9a441"><b style="color:var(--accent)">Keycloak</b></span> <span class="muted">· one login for every tool below</span></div>
     <div class="track" id="track">
-      <div class="print" style="--rot:-2deg"><div class="window"><span>sketch</span><span>01</span></div><h3>draw.io</h3><p class="small" style="color:#6b655b">free-hand diagrams</p></div><div class="arrow">→</div>
-      <div class="print" style="--rot:1.5deg"><div class="window"><span>design</span><span>02</span></div><h3>Penpot</h3><p class="small" style="color:#6b655b">Figma-class design</p></div><div class="arrow">→</div>
-      <div class="print" style="--rot:-1deg"><div class="window"><span>plan</span><span>03</span></div><h3>AFFiNE</h3><p class="small" style="color:#6b655b">docs, canvas, kanban</p></div><div class="arrow">→</div>
-      <div class="print" style="--rot:2.5deg"><div class="window"><span>spec</span><span>04</span></div><h3>Spec Kit md</h3><p class="small" style="color:#6b655b">scope lives in the repo</p></div><div class="arrow">→</div>
-      <div class="print" style="--rot:-2.5deg"><div class="window"><span>code</span><span>05</span></div><h3>Forgejo</h3><p class="small" style="color:#6b655b">git, issues, boards</p></div><div class="arrow">→</div>
-      <div class="print" style="--rot:1deg"><div class="window"><span>ship</span><span>06</span></div><h3>Actions</h3><p class="small" style="color:#6b655b">CI and deploy</p></div>
+      <div class="print" style="--rot:-2deg"><div class="window"><span>sketch</span><span>01</span></div><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/diagramsdotnet/1a1816"><h3>draw.io</h3><p class="small" style="color:#6b655b">free-hand diagrams</p></div><div class="arrow">→</div>
+      <div class="print" style="--rot:1.5deg"><div class="window"><span>design</span><span>02</span></div><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/penpot/1a1816"><h3>Penpot</h3><p class="small" style="color:#6b655b">Figma-class design</p></div><div class="arrow">→</div>
+      <div class="print" style="--rot:-1deg"><div class="window"><span>plan</span><span>03</span></div><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/affine/1a1816"><h3>AFFiNE</h3><p class="small" style="color:#6b655b">docs, canvas, kanban</p></div><div class="arrow">→</div>
+      <div class="print" style="--rot:2.5deg"><div class="window"><span>spec</span><span>04</span></div><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/markdown/1a1816"><h3>Spec Kit md</h3><p class="small" style="color:#6b655b">scope lives in the repo</p></div><div class="arrow">→</div>
+      <div class="print" style="--rot:-2.5deg"><div class="window"><span>code</span><span>05</span></div><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/forgejo/1a1816"><h3>Forgejo</h3><p class="small" style="color:#6b655b">git, issues, boards</p></div><div class="arrow">→</div>
+      <div class="print" style="--rot:1deg"><div class="window"><span>ship</span><span>06</span></div><svg class="logo" viewBox="0 0 24 24" fill="#1a1816" aria-hidden="true"><path d="M5 3l15 9-15 9z"/></svg><h3>Actions</h3><p class="small" style="color:#6b655b">CI and deploy</p></div>
     </div>
     <div class="extras"><span><b>docs</b> Sveltepress site</span><span><b>drift check</b> script in Actions</span><span><b>runs on</b> Docker Compose</span><span>tools without a login sit behind oauth2-proxy</span></div>
   </div>
@@ -214,6 +220,7 @@ td{padding:12px 14px;border-bottom:1px solid var(--border)}
     <div>
       <div class="kicker">code, ci and tracking</div>
       <h2 data-split>Forgejo + Actions</h2>
+      <p class="rv" style="margin-bottom:2vh"><img class="logo h2logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/forgejo/d9a441"></p>
       <p class="lede rv">Git, CI, issues and project boards in one app. Paywall: none.</p>
     </div>
     <div>
@@ -229,9 +236,9 @@ td{padding:12px 14px;border-bottom:1px solid var(--border)}
     <div class="kicker">specs and docs</div>
     <h2 data-split>Plain markdown in, site out</h2>
     <div class="grid g3" style="margin-bottom:40px">
-      <div class="print sc" style="--rot:-2deg"><div class="window"><span>write</span><span>01</span></div><p>Plain md in <code>docs/</code> and <code>specs/</code></p></div>
-      <div class="print sc" style="--rot:1.5deg"><div class="window"><span>build</span><span>02</span></div><p>CI copies into <code>src/routes</code>, builds</p></div>
-      <div class="print sc" style="--rot:-1deg"><div class="window"><span>serve</span><span>03</span></div><p>nginx behind oauth2-proxy</p></div>
+      <div class="print sc" style="--rot:-2deg"><div class="window"><span>write</span><span>01</span></div><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/markdown/1a1816"><p>Plain md in <code>docs/</code> and <code>specs/</code></p></div>
+      <div class="print sc" style="--rot:1.5deg"><div class="window"><span>build</span><span>02</span></div><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/svelte/1a1816"><p>CI copies into <code>src/routes</code>, builds</p></div>
+      <div class="print sc" style="--rot:-1deg"><div class="window"><span>serve</span><span>03</span></div><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/nginx/1a1816"><p>nginx behind oauth2-proxy</p></div>
     </div>
     <div class="grid g2">
       <div class="slab rv"><div class="label">why sveltepress</div><ul class="tick" style="margin-top:8px"><li>Svelte, matches the app stack</li><li>Static files, cheap to host</li><li>markmap and Mermaid via small components</li></ul></div>
@@ -245,9 +252,9 @@ td{padding:12px 14px;border-bottom:1px solid var(--border)}
     <div class="kicker">plan and design</div>
     <h2 data-split>Three tools, no paywall</h2>
     <div class="grid g3">
-      <div class="print sc" style="--rot:-2deg"><div class="window"><span>plan and notes</span></div><h3>AFFiNE</h3><ul class="tick"><li>Docs, canvas, kanban</li><li>Free up to 10 seats</li><li>No assignees: dev work goes to Forgejo</li></ul><p class="small" style="margin-top:8px;color:#6b655b">Alt: BookStack, Excalidraw</p></div>
-      <div class="print sc" style="--rot:1.5deg"><div class="window"><span>design</span></div><h3>Penpot</h3><ul class="tick"><li>Figma-class, open source</li><li>OIDC and LDAP built in</li><li>No paywall found</li></ul><p class="small" style="margin-top:8px;color:#6b655b">Alt: Graphite, Quant-UX</p></div>
-      <div class="print sc" style="--rot:-1deg"><div class="window"><span>diagrams</span></div><h3>Mermaid + draw.io</h3><ul class="tick"><li>Mermaid: text in git, reviewed in PRs</li><li>draw.io: free-hand, behind oauth2-proxy</li></ul><p class="small" style="margin-top:8px;color:#6b655b">Alt: D2, LikeC4, Excalidraw</p></div>
+      <div class="print sc" style="--rot:-2deg"><div class="window"><span>plan and notes</span></div><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/affine/1a1816"><h3>AFFiNE</h3><ul class="tick"><li>Docs, canvas, kanban</li><li>Free up to 10 seats</li><li>No assignees: dev work goes to Forgejo</li></ul><p class="small" style="margin-top:8px;color:#6b655b">Alt: BookStack, Excalidraw</p></div>
+      <div class="print sc" style="--rot:1.5deg"><div class="window"><span>design</span></div><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/penpot/1a1816"><h3>Penpot</h3><ul class="tick"><li>Figma-class, open source</li><li>OIDC and LDAP built in</li><li>No paywall found</li></ul><p class="small" style="margin-top:8px;color:#6b655b">Alt: Graphite, Quant-UX</p></div>
+      <div class="print sc" style="--rot:-1deg"><div class="window"><span>diagrams</span></div><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/mermaid/1a1816"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/diagramsdotnet/1a1816"><h3>Mermaid + draw.io</h3><ul class="tick"><li>Mermaid: text in git, reviewed in PRs</li><li>draw.io: free-hand, behind oauth2-proxy</li></ul><p class="small" style="margin-top:8px;color:#6b655b">Alt: D2, LikeC4, Excalidraw</p></div>
     </div>
   </div>
 </section>
@@ -259,12 +266,12 @@ td{padding:12px 14px;border-bottom:1px solid var(--border)}
     <div class="grid g2" style="gap:50px;align-items:start">
       <table>
         <tr><th>Tool</th><th>Paywall</th><th>Keycloak login</th></tr>
-        <tr class="row"><td>Keycloak</td><td>None</td><td>Is the login</td></tr>
-        <tr class="row"><td>Forgejo</td><td>None</td><td>Built-in OIDC</td></tr>
-        <tr class="row"><td>AFFiNE</td><td><b style="color:var(--accent)">Free to 10 seats</b></td><td>Built-in OIDC</td></tr>
-        <tr class="row"><td>Penpot</td><td>None found</td><td>Built-in OIDC</td></tr>
-        <tr class="row"><td>draw.io</td><td>None</td><td>oauth2-proxy</td></tr>
-        <tr class="row"><td>Docs site</td><td>None</td><td>oauth2-proxy</td></tr>
+        <tr class="row"><td><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/keycloak/d9a441">Keycloak</span></td><td>None</td><td>Is the login</td></tr>
+        <tr class="row"><td><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/forgejo/d9a441">Forgejo</span></td><td>None</td><td>Built-in OIDC</td></tr>
+        <tr class="row"><td><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/affine/d9a441">AFFiNE</span></td><td><b style="color:var(--accent)">Free to 10 seats</b></td><td>Built-in OIDC</td></tr>
+        <tr class="row"><td><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/penpot/d9a441">Penpot</span></td><td>None found</td><td>Built-in OIDC</td></tr>
+        <tr class="row"><td><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/diagramsdotnet/d9a441">draw.io</span></td><td>None</td><td>oauth2-proxy</td></tr>
+        <tr class="row"><td><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/svelte/d9a441">Docs site</span></td><td>None</td><td>oauth2-proxy</td></tr>
       </table>
       <div>
         <div class="label" style="margin-bottom:8px">ruled out</div>
@@ -303,24 +310,12 @@ td{padding:12px 14px;border-bottom:1px solid var(--border)}
       <ul class="tick rv"><li><b>One compose file.</b> All services, one host.</li><li><b>Login first.</b> Keycloak goes up before anything else.</li><li><b>Grows later.</b> Same tools on K8s with Helm.</li></ul>
     </div>
     <div class="layers" id="layers">
-      <div class="layer"><span><b>5</b>Docs site</span><span class="small">built by Actions</span></div>
-      <div class="layer"><span><b>4</b>Penpot + draw.io</span></div>
-      <div class="layer"><span><b>3</b>AFFiNE</span><span class="small">notes, planning</span></div>
-      <div class="layer"><span><b>2</b>Forgejo + runner</span></div>
-      <div class="layer first"><span><b>1</b>Keycloak + oauth2-proxy</span><span class="small">first</span></div>
+      <div class="layer"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/svelte/d9a441"><b>5</b>Docs site</span><span class="small">built by Actions</span></div>
+      <div class="layer"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/penpot/d9a441"><b>4</b>Penpot + draw.io</span></div>
+      <div class="layer"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/affine/d9a441"><b>3</b>AFFiNE</span><span class="small">notes, planning</span></div>
+      <div class="layer"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/forgejo/d9a441"><b>2</b>Forgejo + runner</span></div>
+      <div class="layer first"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/keycloak/d9a441"><b>1</b>Keycloak + oauth2-proxy</span><span class="small">first</span></div>
     </div>
-  </div>
-</section>
-
-<section id="next">
-  <div class="wrap">
-    <div class="kicker">next</div>
-    <h2 data-split>Three steps</h2>
-    <ol class="steps">
-      <li><b>Host:</b> pick the machine for the compose stack</li>
-      <li><b>Compose file:</b> write it, start with Keycloak</li>
-      <li><b>Docs site:</b> test the Sveltepress copy step</li>
-    </ol>
   </div>
 </section>
 
@@ -333,7 +328,7 @@ const $=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const secs=$('section');
 document.getElementById('ft').textContent=String(secs.length).padStart(2,'0');
-if(reduce||!window.gsap){ $('.rv,.print').forEach(e=>e.style.opacity=1); document.getElementById('cur').remove(); $('.step').forEach(s=>s.classList.add('on')); $('.steps li').forEach(l=>l.classList.add('in')); return; }
+if(reduce||!window.gsap){ $('.rv,.print').forEach(e=>e.style.opacity=1); document.getElementById('cur').remove(); $('.step').forEach(s=>s.classList.add('on')); return; }
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -391,9 +386,6 @@ $('.step').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 70%',onEnter:()
 /* deploy: layers stack up from the bottom, Keycloak first */
 const layers=$('#layers .layer').reverse();
 gsap.from(layers,{y:70,opacity:0,stagger:.18,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'#layers',start:'top 80%'}});
-
-/* next: rules draw in */
-$('.steps li').forEach((l,i)=>gsap.from(l,{x:-40,opacity:0,duration:.9,delay:i*.1,ease:'power3.out',scrollTrigger:{trigger:l,start:'top 90%',onEnter:()=>l.classList.add('in')}}));
 
 /* scramble text (text-effects): ruled-out items */
 const glyphs='abcdefghijklmnopqrstuvwxyz0123456789:+';
