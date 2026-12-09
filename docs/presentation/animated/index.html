@@ -88,7 +88,7 @@ td .logo,.layer .logo{height:clamp(14px,2.4vh,20px);margin-right:10px}
 .hint:after{content:"";display:block;width:1px;height:5vh;background:var(--accent);margin:1vh auto 0;transform-origin:top;animation:tick 2s ease-in-out infinite}
 @keyframes tick{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 /* drift (pinned) */
-#problem{padding:0;display:block}
+#problem{padding:0;display:block;height:auto;overflow:visible}
 #problem .pin{height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 6vw}
 .drift{display:flex;align-items:center;justify-content:center;gap:0;margin:2vh 0 4vh}
 .drift .box{padding:clamp(14px,3.4vh,26px) clamp(16px,3vw,38px);min-width:min(190px,28vw);text-align:center;border-radius:3px}
@@ -100,7 +100,8 @@ td .logo,.layer .logo{height:clamp(14px,2.4vh,20px);margin-right:10px}
 .pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:16px}
 .pains div{border-top:1px solid var(--border);padding-top:12px}
 /* horizontal stack */
-#stack{padding:0;display:block;overflow:hidden}
+#stack{padding:0;display:block;height:auto;overflow:visible}
+#stack .pin{overflow:hidden;width:100vw}
 #stack .pin{height:100vh;display:flex;flex-direction:column;justify-content:center;gap:3vh}
 #stack .head{padding:0 6vw}
 .login{margin:0 6vw;border:1px solid var(--accent-dim);padding:1.6vh 20px;border-radius:3px;position:relative;overflow:hidden}
