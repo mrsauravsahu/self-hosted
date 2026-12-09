@@ -1,0 +1,4 @@
+# Marp CLI config: used by every deck command
+themeSet: ./deck/themes
+html: true
+allowLocalFiles: false
