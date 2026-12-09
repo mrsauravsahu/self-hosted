@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Palette from mrsauravsahu.github.io/DESIGN.md ("The Print Table"). No purple. */
+/* Palette: black, indigo blue, blood red, moss green (user favourites). Cream mats from DESIGN.md "Print Table". No purple. */
 :root{
-  --bg:#0a0a0a;--surface:#111111;--surface-alt:#181817;--mat:#ede9e2;--border:#272725;
-  --text:#f4f2ee;--muted:#9b968d;--accent:#d9a441;--accent-dim:#8a6a2e;--ink:#1a1816;
+  --bg:#08090c;--surface:#0d0f14;--surface-alt:#14161c;--mat:#ede9e2;--border:#23262e;
+  --text:#f4f2ee;--muted:#9b968d;--accent:#6577f0;--accent-dim:#2d3a8f;--moss:#8a9b5a;--blood:#c4262e;--ink:#1a1816;
   --ease:cubic-bezier(.2,.7,.2,1)
 }
 *{box-sizing:border-box;margin:0}
@@ -20,7 +20,7 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{font:400 clamp(13px,2.1vh,16px)/1.55 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);color:var(--text);overflow-x:hidden}
 code{color:var(--accent);font-size:.92em}
-.print code{color:#7a5a1e}
+.print code{color:#34429a}
 b,strong{font-weight:600}
 em{font-style:normal;color:var(--accent)}
 /* film grain + vignette */
@@ -32,7 +32,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;back
 #frame{position:fixed;left:24px;bottom:20px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);z-index:40;mix-blend-mode:difference}
 #frame b{color:var(--accent)}
 #cur{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid var(--accent);border-radius:50%;pointer-events:none;z-index:70;opacity:0;transition:width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),background .25s}
-#cur.big{width:72px;height:72px;margin:-36px 0 0 -36px;background:#d9a44122}
+#cur.big{width:72px;height:72px;margin:-36px 0 0 -36px;background:#6577f022}
 @media(hover:none){#cur{display:none}}
 #toast{position:fixed;left:50%;bottom:40px;translate:-50% 0;background:var(--mat);color:var(--ink);padding:10px 18px;border-radius:4px;font-size:13px;opacity:0;z-index:80;pointer-events:none}
 /* layout */
@@ -42,7 +42,7 @@ section.alt{background:var(--surface)}
 .wrap{max-width:72rem;margin:0 auto;width:100%}
 .kicker{font-size:clamp(10px,1.6vh,12px);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:2vh;display:flex;gap:10px;align-items:center}
 .kicker:before{content:"";width:28px;height:1px;background:var(--accent-dim)}
-h1{font-weight:600;font-size:clamp(2.4rem,min(8.6vw,15vh),7.6rem);line-height:1;letter-spacing:-.04em}
+h1{font-weight:600;font-size:clamp(2.2rem,min(7vw,12.5vh),6.4rem);line-height:1;letter-spacing:-.04em}
 h2{font-weight:600;font-size:clamp(1.4rem,min(4.2vw,6.4vh),3.2rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:3.4vh;max-width:26ch}
 h3{font-weight:600;font-size:clamp(.9rem,2.2vh,1.05rem);margin-bottom:.6vh}
 p.lede{font-size:clamp(1rem,1.6vw,1.3rem);color:var(--muted);max-width:42ch}
@@ -61,15 +61,17 @@ p.lede{font-size:clamp(1rem,1.6vw,1.3rem);color:var(--muted);max-width:42ch}
 .print .label{color:#6b655b}
 .print p,.print li{color:#3b3731;font-size:clamp(.74rem,1.9vh,.9rem)}
 .print h3{color:var(--ink)}
-.print .window{background:var(--ink);color:var(--accent);border-radius:2px;padding:clamp(6px,1.4vh,12px) 12px;margin-bottom:1.6vh;font-size:clamp(.62rem,1.6vh,.78rem);letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between}
+.print .window{background:#0b0c10;color:var(--accent);border-radius:2px;padding:clamp(6px,1.4vh,12px) 12px;margin-bottom:1.6vh;font-size:clamp(.62rem,1.6vh,.78rem);letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between}
 .slab{background:var(--surface-alt);border:1px solid var(--border);border-radius:6px;padding:clamp(12px,2.4vh,22px) clamp(14px,1.8vw,24px)}
 .alt .slab{background:var(--bg)}
 ul.tick{list-style:none;padding:0}
 ul.tick li{padding:.5vh 0 .5vh 26px;position:relative}
-ul.tick li:before{content:"";position:absolute;left:0;top:1.9vh;width:14px;height:1px;background:var(--accent)}
+ul.tick li:before{content:"";position:absolute;left:0;top:1.9vh;width:14px;height:2px;background:var(--moss)}
 /* attribution */
-.by{margin-top:2.4vh;font-size:clamp(10px,1.5vh,12px);letter-spacing:.14em;text-transform:lowercase;color:var(--muted)}
+.by{margin-top:3vh;font-size:clamp(10px,1.5vh,12px);letter-spacing:.14em;text-transform:lowercase;color:var(--muted);display:flex;flex-wrap:wrap;align-items:baseline;gap:.2em 0}
 .by a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--accent-dim);transition:color .2s,border-color .2s}
+.by .me{font-size:clamp(18px,3.8vh,32px);letter-spacing:-.01em;font-weight:600;border-bottom:2px solid var(--accent)}
+.by .pre{font-size:clamp(11px,1.8vh,14px);margin-right:.4em}
 .by a:hover{color:var(--accent);border-color:var(--accent)}
 .by .dot{margin:0 .7em;color:var(--accent-dim)}
 /* logos */
@@ -95,8 +97,8 @@ td .logo,.layer .logo{height:clamp(14px,2.4vh,20px);margin-right:10px}
 .drift .tr{background:var(--surface-alt);border:1px solid var(--border)}
 .drift .cd{background:var(--mat);color:var(--ink)}
 .drift small{display:block;font-size:.75rem;opacity:.65}
-.drift .gap{height:1px;width:40px;background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 12px);position:relative}
-.drift .gap:after{content:"✕";position:absolute;left:50%;top:-12px;transform:translateX(-50%);color:var(--accent);opacity:var(--x,0)}
+.drift .gap{height:1px;width:40px;background:repeating-linear-gradient(90deg,var(--blood) 0 6px,transparent 6px 12px);position:relative}
+.drift .gap:after{content:"✕";position:absolute;left:50%;top:-12px;transform:translateX(-50%);color:var(--blood);opacity:var(--x,0)}
 .pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:16px}
 .pains div{border-top:1px solid var(--border);padding-top:12px}
 /* horizontal stack */
@@ -105,7 +107,7 @@ td .logo,.layer .logo{height:clamp(14px,2.4vh,20px);margin-right:10px}
 #stack .pin{height:100vh;display:flex;flex-direction:column;justify-content:center;gap:3vh}
 #stack .head{padding:0 6vw}
 .login{margin:0 6vw;border:1px solid var(--accent-dim);padding:1.6vh 20px;border-radius:3px;position:relative;overflow:hidden}
-.login:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#d9a44122 50%,transparent 70%);transform:translateX(-100%);animation:shine 4s infinite}
+.login:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#6577f022 50%,transparent 70%);transform:translateX(-100%);animation:shine 4s infinite}
 @keyframes shine{60%,100%{transform:translateX(100%)}}
 .track{display:flex;gap:30px;padding:10px 6vw;width:max-content}
 .track .print{width:clamp(190px,min(22vw,34vh),270px);flex:none}
@@ -118,7 +120,7 @@ table{border-collapse:collapse;width:100%;font-size:clamp(.74rem,1.9vh,.9rem)}
 th{text-align:left;font-weight:400;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:1.2vh 14px;border-bottom:1px solid var(--accent-dim)}
 td{padding:1.3vh 14px;border-bottom:1px solid var(--border)}
 .out{list-style:none;padding:0}
-.out li{padding:1vh 0;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--accent-dim)}
+.out li{padding:1vh 0;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--blood)}
 .out li span{text-decoration:none;display:inline-block;color:var(--text)}
 /* loop */
 .loop{position:relative;padding-left:54px;max-width:46rem}
@@ -128,12 +130,12 @@ td{padding:1.3vh 14px;border-bottom:1px solid var(--border)}
 .step.on{opacity:1}
 .step:before{content:attr(data-n);position:absolute;left:-54px;top:0;width:31px;height:31px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:grid;place-items:center;font-size:.8rem;color:var(--muted);transition:.4s}
 .step.on:before{border-color:var(--accent);color:var(--bg);background:var(--accent)}
-.step.fail h3{color:var(--accent)}
+.step.fail h3{color:var(--blood)}
 /* deploy */
 .layers{display:flex;flex-direction:column;gap:1vh}
 .layer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:1.8vh 20px;border:1px solid var(--border);background:var(--bg);border-radius:3px}
 .layer b{color:var(--accent);margin-right:8px}
-.layer.first{border-color:var(--accent-dim)}
+.layer.first{border-color:var(--moss)}
 #principle .grid.g2{grid-template-columns:1fr}
 #principle .grid.g2 .grid.g2{grid-template-columns:repeat(4,1fr)}
 #principle .slab ul{display:grid;grid-template-columns:repeat(4,1fr);gap:0 20px}
@@ -157,9 +159,9 @@ td{padding:1.3vh 14px;border-bottom:1px solid var(--border)}
   </div>
   <div class="wrap">
     <div class="kicker">personal swe stack · dec 2026</div>
-    <h1 data-split><span class="ln">Self-hosted</span><span class="ln"><em>stack.</em></span></h1>
-    <p class="lede" id="sub" style="margin-top:3vh">One login. One repo. No drift. An engineering stack for 1 to 10 people.</p>
-    <p class="by" id="by">by <a href="https://mrsauravsahu.in" target="_blank" rel="noopener">mrsauravsahu</a>
+    <h1 data-split><span class="ln">A self-hosted</span><span class="ln">stack for the</span><span class="ln"><em>agentic age.</em></span></h1>
+    <p class="lede" id="sub" style="margin-top:3vh">One login. One repo. No drift. For teams of 1 to 10.</p>
+    <p class="by" id="by"><span class="pre">by</span> <a class="me" href="https://mrsauravsahu.in" target="_blank" rel="noopener">mrsauravsahu</a>
       <span class="dot">·</span><a href="https://instagram.com/explorewithsahu" target="_blank" rel="noopener">instagram</a>
       <span class="dot">·</span><a href="https://www.linkedin.com/in/mrsauravsahu" target="_blank" rel="noopener">linkedin</a>
       <span class="dot">·</span><a href="https://github.com/mrsauravsahu" target="_blank" rel="noopener">github</a></p>
@@ -212,7 +214,7 @@ td{padding:1.3vh 14px;border-bottom:1px solid var(--border)}
       <div class="kicker">the stack</div>
       <h2 style="margin-bottom:0;max-width:none">Sketch to ship, <em>one login</em></h2>
     </div>
-    <div class="login"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/keycloak/d9a441"><b style="color:var(--accent)">Keycloak</b></span> <span class="muted">· one login for every tool below</span></div>
+    <div class="login"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/keycloak/6577f0"><b style="color:var(--accent)">Keycloak</b></span> <span class="muted">· one login for every tool below</span></div>
     <div class="track" id="track">
       <div class="print" style="--rot:-2deg"><div class="window"><span>sketch</span><span>01</span></div><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/diagramsdotnet/1a1816"><h3>draw.io</h3><p class="small" style="color:#6b655b">free-hand diagrams</p></div><div class="arrow">→</div>
       <div class="print" style="--rot:1.5deg"><div class="window"><span>design</span><span>02</span></div><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/penpot/1a1816"><h3>Penpot</h3><p class="small" style="color:#6b655b">Figma-class design</p></div><div class="arrow">→</div>
@@ -230,7 +232,7 @@ td{padding:1.3vh 14px;border-bottom:1px solid var(--border)}
     <div>
       <div class="kicker">code, ci and tracking</div>
       <h2 data-split>Forgejo + Actions</h2>
-      <p class="rv" style="margin-bottom:2vh"><img class="logo h2logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/forgejo/d9a441"></p>
+      <p class="rv" style="margin-bottom:2vh"><img class="logo h2logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/forgejo/6577f0"></p>
       <p class="lede rv">Git, CI, issues and project boards in one app. Paywall: none.</p>
     </div>
     <div>
@@ -276,12 +278,12 @@ td{padding:1.3vh 14px;border-bottom:1px solid var(--border)}
     <div class="grid g2" style="gap:50px;align-items:start">
       <table>
         <tr><th>Tool</th><th>Paywall</th><th>Keycloak login</th></tr>
-        <tr class="row"><td><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/keycloak/d9a441">Keycloak</span></td><td>None</td><td>Is the login</td></tr>
-        <tr class="row"><td><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/forgejo/d9a441">Forgejo</span></td><td>None</td><td>Built-in OIDC</td></tr>
-        <tr class="row"><td><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/affine/d9a441">AFFiNE</span></td><td><b style="color:var(--accent)">Free to 10 seats</b></td><td>Built-in OIDC</td></tr>
-        <tr class="row"><td><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/penpot/d9a441">Penpot</span></td><td>None found</td><td>Built-in OIDC</td></tr>
-        <tr class="row"><td><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/diagramsdotnet/d9a441">draw.io</span></td><td>None</td><td>oauth2-proxy</td></tr>
-        <tr class="row"><td><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/svelte/d9a441">Docs site</span></td><td>None</td><td>oauth2-proxy</td></tr>
+        <tr class="row"><td><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/keycloak/6577f0">Keycloak</span></td><td>None</td><td>Is the login</td></tr>
+        <tr class="row"><td><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/forgejo/6577f0">Forgejo</span></td><td>None</td><td>Built-in OIDC</td></tr>
+        <tr class="row"><td><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/affine/6577f0">AFFiNE</span></td><td><b style="color:var(--accent)">Free to 10 seats</b></td><td>Built-in OIDC</td></tr>
+        <tr class="row"><td><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/penpot/6577f0">Penpot</span></td><td>None found</td><td>Built-in OIDC</td></tr>
+        <tr class="row"><td><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/diagramsdotnet/6577f0">draw.io</span></td><td>None</td><td>oauth2-proxy</td></tr>
+        <tr class="row"><td><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/svelte/6577f0">Docs site</span></td><td>None</td><td>oauth2-proxy</td></tr>
       </table>
       <div>
         <div class="label" style="margin-bottom:8px">ruled out</div>
@@ -320,11 +322,11 @@ td{padding:1.3vh 14px;border-bottom:1px solid var(--border)}
       <ul class="tick rv"><li><b>One compose file.</b> All services, one host.</li><li><b>Login first.</b> Keycloak goes up before anything else.</li><li><b>Grows later.</b> Same tools on K8s with Helm.</li></ul>
     </div>
     <div class="layers" id="layers">
-      <div class="layer"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/svelte/d9a441"><b>5</b>Docs site</span><span class="small">built by Actions</span></div>
-      <div class="layer"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/penpot/d9a441"><b>4</b>Penpot + draw.io</span></div>
-      <div class="layer"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/affine/d9a441"><b>3</b>AFFiNE</span><span class="small">notes, planning</span></div>
-      <div class="layer"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/forgejo/d9a441"><b>2</b>Forgejo + runner</span></div>
-      <div class="layer first"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/keycloak/d9a441"><b>1</b>Keycloak + oauth2-proxy</span><span class="small">first</span></div>
+      <div class="layer"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/svelte/6577f0"><b>5</b>Docs site</span><span class="small">built by Actions</span></div>
+      <div class="layer"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/penpot/6577f0"><b>4</b>Penpot + draw.io</span></div>
+      <div class="layer"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/affine/6577f0"><b>3</b>AFFiNE</span><span class="small">notes, planning</span></div>
+      <div class="layer"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/forgejo/6577f0"><b>2</b>Forgejo + runner</span></div>
+      <div class="layer first"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/keycloak/6577f0"><b>1</b>Keycloak + oauth2-proxy</span><span class="small">first</span></div>
     </div>
   </div>
 </section>
