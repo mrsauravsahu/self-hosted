@@ -1,0 +1,67 @@
+/* @theme forge */
+@import 'default';
+
+:root {
+  --ink: #1b1e24;
+  --slate: #3a404c;
+  --light: #f1f3f5;
+  --orange: #e8692c;
+  --teal: #2a9d8f;
+  --red: #d1495b;
+  --muted: #7a8494;
+  --peach: #fbe3d6;
+  --mint: #ddf0ec;
+}
+
+section {
+  background: #fff;
+  color: var(--ink);
+  font-family: Calibri, 'Segoe UI', Arial, sans-serif;
+  font-size: 26px;
+  padding: 50px 60px;
+  justify-content: flex-start;
+}
+section h1, section h2 {
+  font-family: Arial, sans-serif;
+  color: var(--ink);
+  margin: 0 0 24px;
+}
+section h2 { font-size: 40px; }
+section strong { color: var(--orange); }
+section a { color: var(--teal); }
+section code { background: var(--light); color: var(--slate); }
+section footer, section::after { color: var(--muted); font-size: 16px; }
+
+section table { font-size: 22px; border-collapse: collapse; }
+section table th { background: var(--ink); color: #fff; }
+section table td, section table th { border: 1px solid var(--light); padding: 6px 14px; }
+
+/* Dark title slides */
+section.lead {
+  background: var(--ink);
+  color: #fff;
+  justify-content: center;
+}
+section.lead h1 { color: #fff; font-size: 60px; }
+section.lead p { color: var(--peach); font-size: 30px; }
+section.lead strong { color: var(--orange); }
+section.lead footer, section.lead::after { color: var(--muted); }
+
+/* Layout helpers */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card { background: var(--light); border-radius: 10px; padding: 16px 20px; }
+.card.mint { background: var(--mint); }
+.card.peach { background: var(--peach); }
+.card.dark { background: var(--ink); color: #fff; }
+.card.dark strong { color: var(--orange); }
+.card h3 { margin: 0 0 8px; font-size: 26px; }
+.card p, .card ul { margin: 0; font-size: 22px; }
+.label { color: var(--muted); font-size: 18px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; }
+.flow { display: flex; align-items: center; gap: 8px; font-size: 22px; }
+.flow .card { text-align: center; flex: 1; padding: 14px 8px; }
+.flow .arrow { color: var(--muted); font-size: 28px; }
+.red { color: var(--red); }
+.teal { color: var(--teal); }
+.small { font-size: 20px; color: var(--slate); }
+section.lead .small { color: var(--muted); }
