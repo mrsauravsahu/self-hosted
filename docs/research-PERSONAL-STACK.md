@@ -6,7 +6,8 @@ Source: Notion research doc "Self-hosted SWE stack: design, tracking, docs".
 ## Summary
 
 - Goal: one login, one repo, no drift.
-- Runs on one host with Docker Compose. Same tools move to K8s later.
+- Runs on local K8s with Helm: Colima on Mac, microk8s on Linux. No Compose.
+- Devbox pins the dev tools (kubectl, helm, node) per repo.
 - Keycloak is the only login. Tools without OIDC sit behind oauth2-proxy.
 - Repo is the source of truth. Tracker only holds work in flight.
 - CI fails when spec, issue and code disagree.
@@ -48,7 +49,7 @@ flowchart LR
   S --> C[Code: Forgejo]
   C --> CI[CI: Forgejo Actions]
   CI --> DOC[Docs: Sveltepress]
-  CI --> RUN[Deploy: Compose]
+  CI --> RUN[Deploy: Helm on K8s]
 ```
 
 ## Drift (top goal)
@@ -82,13 +83,45 @@ Problem: tracker says one thing, code does another.
 - draw.io, docs site: no login of their own. oauth2-proxy `--provider=keycloak-oidc`, `--allowed-group`.
 - markmap: leaf holds two links, spec page and Forgejo issue. Fold, zoom, pan built in.
 
-## Rollout (Compose, one host)
+## Deploy: Helm on local K8s
 
-1. Keycloak and oauth2-proxy.
-2. Forgejo and Actions runner.
-3. AFFiNE.
+- Mac: Colima with `--kubernetes`. Runs k3s. No ingress by default, so add ingress-nginx.
+- Linux: microk8s. Enable `dns`, `hostpath-storage`, `ingress`, `helm`, `cert-manager`.
+- One namespace per tool. One `values.yaml` per tool, kept in the repo.
+- One Postgres for all tools. Suggest the CloudNativePG operator, not Bitnami.
+- Avoid Bitnami charts and subcharts. Images went behind a paywall in Aug 2025.
+- Compose: dropped. AFFiNE's compose file serves only as a reference for its manifests.
+
+| Tool | Chart | Who keeps it | Note |
+| --- | --- | --- | --- |
+| Keycloak | Keycloak Operator | Keycloak project | Official. Operator Helm chart is experimental. Fallback: codecentric `keycloakx` |
+| oauth2-proxy | `oauth2-proxy/oauth2-proxy` | oauth2-proxy project | Official. Maintained |
+| Forgejo | `forgejo-helm/forgejo` | Forgejo community, code.forgejo.org | Maintained. OIDC in values. Turn off bundled DBs |
+| Forgejo runner | None | Upstream ships example manifests | Write a small Deployment. Docker-in-Docker sidecar |
+| Penpot | `penpot/penpot` | Penpot team | Official. Early, still changing |
+| AFFiNE | None for self-host | AFFiNE docs cover Compose only | Write own manifests. Riskiest step |
+| draw.io | None | Plain image `jgraph/drawio` | One Deployment and Service |
+| Docs site | None needed | Static files | nginx Deployment behind oauth2-proxy |
+
+Rollout order:
+
+1. Cluster, ingress, cert-manager, Postgres operator.
+2. Keycloak and oauth2-proxy.
+3. Forgejo and runner.
 4. Penpot and draw.io.
-5. Docs site: built by Actions, served by nginx behind oauth2-proxy.
+5. AFFiNE.
+6. Docs site: built by Actions, served by nginx.
+
+## Devbox
+
+- What: per-repo dev shell from `devbox.json`. Built on Nix. Apache 2.0.
+- Pins tools: kubectl, helm, k9s, node, marp. Same versions on Mac and Linux.
+- `devbox.lock` fixes versions. Commit both files.
+- `devbox shell` to enter. `devbox run <script>` for repo tasks, like `deck:html`.
+- Services: Postgres, Redis, Caddy, nginx plugins via process-compose. For local app dev only.
+- Can generate a devcontainer or Dockerfile from the same file.
+- Fit: dev tools only. Stack still runs on K8s, not in Devbox.
+- Not a container. Needs Nix on the host, which the installer sets up.
 
 ## Ruled out
 
@@ -98,9 +131,11 @@ Problem: tracker says one thing, code does another.
 
 ## Open
 
-1. Host for the compose stack.
-2. Compose file, then rollout step 1.
-3. Untested: Sveltepress copy step, markmap link clicks.
+1. Which machine runs the cluster: Mac with Colima, or Linux with microk8s.
+2. `values.yaml` for Keycloak, then rollout step 1.
+3. AFFiNE manifests: no upstream chart.
+4. `devbox.json` for this repo.
+5. Untested: Sveltepress copy step, markmap link clicks, Penpot OIDC values.
 
 ## Links
 
@@ -115,4 +150,11 @@ Problem: tracker says one thing, code does another.
 - [Sveltepress](https://sveltepress.site/)
 - [VitePress](https://vitepress.dev/)
 - [Spec Kit](https://github.com/github/spec-kit)
+- [Keycloak Operator](https://www.keycloak.org/operator/installation)
+- [Forgejo Helm chart](https://code.forgejo.org/forgejo-helm/forgejo-helm)
+- [Penpot on Kubernetes](https://help.penpot.app/technical-guide/getting-started/kubernetes/)
+- [oauth2-proxy chart](https://github.com/oauth2-proxy/manifests)
+- [microk8s addons](https://canonical.com/microk8s/docs/addons)
+- [Colima](https://github.com/abiosoft/colima)
+- [Devbox](https://www.jetify.com/devbox)
 - [OpenFastTrace](https://github.com/itsallcode/openfasttrace)

@@ -202,7 +202,7 @@ td{padding:1.3vh 14px;border-bottom:1px solid var(--border)}
       </div>
       <div class="slab rv">
         <div class="label" style="margin-bottom:8px">ground rules</div>
-        <ul class="tick"><li>Open source, self-hosted</li><li>Docker Compose or K8s</li><li>One Keycloak login</li><li>No paywalled core features</li></ul>
+        <ul class="tick"><li>Open source, self-hosted</li><li>K8s with Helm</li><li>One Keycloak login</li><li>No paywalled core features</li></ul>
       </div>
     </div>
   </div>
@@ -223,7 +223,7 @@ td{padding:1.3vh 14px;border-bottom:1px solid var(--border)}
       <div class="print" style="--rot:-2.5deg"><div class="window"><span>code</span><span>05</span></div><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/forgejo/1a1816"><h3>Forgejo</h3><p class="small" style="color:#6b655b">git, issues, boards</p></div><div class="arrow">→</div>
       <div class="print" style="--rot:1deg"><div class="window"><span>ship</span><span>06</span></div><svg class="logo" viewBox="0 0 24 24" fill="#1a1816" aria-hidden="true"><path d="M5 3l15 9-15 9z"/></svg><h3>Actions</h3><p class="small" style="color:#6b655b">CI and deploy</p></div>
     </div>
-    <div class="extras"><span><b>docs</b> Sveltepress site</span><span><b>drift check</b> script in Actions</span><span><b>runs on</b> Docker Compose</span><span>tools without a login sit behind oauth2-proxy</span></div>
+    <div class="extras"><span><b>docs</b> Sveltepress site</span><span><b>drift check</b> script in Actions</span><span><b>runs on</b> Helm on local K8s</span><span>tools without a login sit behind oauth2-proxy</span></div>
   </div>
 </section>
 
@@ -318,13 +318,13 @@ td{padding:1.3vh 14px;border-bottom:1px solid var(--border)}
   <div class="wrap grid g2" style="align-items:center;gap:60px">
     <div>
       <div class="kicker">deploy</div>
-      <h2 data-split>Docker Compose on one host</h2>
-      <ul class="tick rv"><li><b>One compose file.</b> All services, one host.</li><li><b>Login first.</b> Keycloak goes up before anything else.</li><li><b>Grows later.</b> Same tools on K8s with Helm.</li></ul>
+      <h2 data-split>Helm on local K8s</h2>
+      <ul class="tick rv"><li><b>Colima or microk8s.</b> Mac or Linux, one cluster.</li><li><b>Login first.</b> Keycloak goes up before anything else.</li><li><b>Devbox.</b> Pins kubectl, helm, node per repo.</li></ul>
     </div>
     <div class="layers" id="layers">
       <div class="layer"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/svelte/6577f0"><b>5</b>Docs site</span><span class="small">built by Actions</span></div>
-      <div class="layer"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/penpot/6577f0"><b>4</b>Penpot + draw.io</span></div>
-      <div class="layer"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/affine/6577f0"><b>3</b>AFFiNE</span><span class="small">notes, planning</span></div>
+      <div class="layer"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/affine/6577f0"><b>4</b>AFFiNE</span><span class="small">own manifests</span></div>
+      <div class="layer"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/penpot/6577f0"><b>3</b>Penpot + draw.io</span></div>
       <div class="layer"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/forgejo/6577f0"><b>2</b>Forgejo + runner</span></div>
       <div class="layer first"><span class="sep"><img class="logo" alt="" loading="lazy" src="https://cdn.simpleicons.org/keycloak/6577f0"><b>1</b>Keycloak + oauth2-proxy</span><span class="small">first</span></div>
     </div>

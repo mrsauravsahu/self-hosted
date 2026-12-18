@@ -75,7 +75,7 @@ Saurav's framing: the biggest problem in the current SDLC is drift between the t
 ### Ground rules
 
 - Open source, self-hosted
-- Docker Compose or K8s
+- K8s with Helm
 - One Keycloak login
 - No paywalled core features
 
@@ -108,7 +108,7 @@ Everything that describes the product lives next to the code and changes in the 
 <div class="cols3">
 <div class="card mint"><h3 class="teal">Docs</h3><p>Sveltepress site</p></div>
 <div class="card mint"><h3 class="teal">Drift check</h3><p>Script in Actions</p></div>
-<div class="card mint"><h3 class="teal">Runs on</h3><p>Docker Compose</p></div>
+<div class="card mint"><h3 class="teal">Runs on</h3><p>Helm on local K8s</p></div>
 </div>
 
 <!--
@@ -280,22 +280,22 @@ Docs and Spec Kit specs are plain markdown in the repo. Sveltepress was Saurav's
 
 ---
 
-## Deploy: Docker Compose on one host
+## Deploy: Helm on local K8s
 
 <div class="flow">
 <div class="card peach"><h3>1 · Keycloak</h3><p>and oauth2-proxy</p></div>
 <div class="card"><h3>2 · Forgejo</h3><p>and Actions runner</p></div>
-<div class="card"><h3>3 · AFFiNE</h3><p>notes and planning</p></div>
-<div class="card"><h3>4 · Penpot</h3><p>and draw.io</p></div>
+<div class="card"><h3>3 · Penpot</h3><p>and draw.io</p></div>
+<div class="card"><h3>4 · AFFiNE</h3><p>own manifests</p></div>
 <div class="card"><h3>5 · Docs site</h3><p>built by Actions</p></div>
 </div>
 
 <br>
 
 <div class="cols3">
-<div class="card"><h3>One compose file</h3><p>All services, one host</p></div>
+<div class="card"><h3>Colima or microk8s</h3><p>Mac or Linux, one cluster</p></div>
 <div class="card"><h3>Login first</h3><p>Keycloak goes up before anything else</p></div>
-<div class="card"><h3>Grows later</h3><p>Same tools on K8s with Helm</p></div>
+<div class="card"><h3>Devbox</h3><p>Pins kubectl, helm, node</p></div>
 </div>
 
 ---
@@ -305,6 +305,6 @@ Docs and Spec Kit specs are plain markdown in the repo. Sveltepress was Saurav's
 
 # Next: three steps
 
-1. **Host:** pick the machine for the compose stack
-2. **Compose file:** write it, start with Keycloak
+1. **Cluster:** Colima on Mac or microk8s on Linux
+2. **Values:** Keycloak first, one values.yaml per tool
 3. **Docs site:** test the Sveltepress copy step
