@@ -1,0 +1,37 @@
+# AFFiNE on local K8s (Colima k3s or microk8s).
+# Ported from kube-homelab branch feat/affine-install (runs at home on k3s).
+# Changes from homelab: no node pin, PVCs made by the chart, pgvector image, TLS optional.
+
+image:
+  repository: ghcr.io/toeverything/affine
+  tag: stable          # pin a version before real use
+  pullPolicy: IfNotPresent
+
+nodeSelector: {}       # homelab pins to node "pi"
+
+affine:
+  externalUrl: "http://affine.localhost"
+
+persistence:
+  storageClass: ""     # empty = cluster default (k3s: local-path, microk8s: microk8s-hostpath)
+  config: 1Gi
+  storage: 10Gi
+  postgres: 5Gi
+
+postgres:
+  image: pgvector/pgvector:pg16   # upstream compose uses pgvector; homelab uses postgres:16-alpine
+  database: affine
+  username: affine
+  password: ""         # set with --set postgres.password=..., or leave empty and create secret affine-postgres (keys: password, url)
+
+redis:
+  image: redis:7.4-alpine
+
+ingress:
+  enabled: true
+  className: nginx
+  host: affine.localhost
+  tls:
+    enabled: false
+    secretName: affine-tls
+    issuerName: ""     # cert-manager Issuer, if any

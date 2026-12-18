@@ -90,7 +90,7 @@ Problem: tracker says one thing, code does another.
 - One namespace per tool. One `values.yaml` per tool, kept in the repo.
 - One Postgres for all tools. Suggest the CloudNativePG operator, not Bitnami.
 - Avoid Bitnami charts and subcharts. Images went behind a paywall in Aug 2025.
-- Compose: dropped. AFFiNE's compose file serves only as a reference for its manifests.
+- Compose: dropped.
 
 | Tool | Chart | Who keeps it | Note |
 | --- | --- | --- | --- |
@@ -99,7 +99,7 @@ Problem: tracker says one thing, code does another.
 | Forgejo | `forgejo-helm/forgejo` | Forgejo community, code.forgejo.org | Maintained. OIDC in values. Turn off bundled DBs |
 | Forgejo runner | None | Upstream ships example manifests | Write a small Deployment. Docker-in-Docker sidecar |
 | Penpot | `penpot/penpot` | Penpot team | Official. Early, still changing |
-| AFFiNE | None for self-host | AFFiNE docs cover Compose only | Write own manifests. Riskiest step |
+| AFFiNE | `deploy/affine` in this repo | Saurav, ported from kube-homelab | Runs in his homelab. No upstream chart |
 | draw.io | None | Plain image `jgraph/drawio` | One Deployment and Service |
 | Docs site | None needed | Static files | nginx Deployment behind oauth2-proxy |
 
@@ -109,7 +109,7 @@ Rollout order:
 2. Keycloak and oauth2-proxy.
 3. Forgejo and runner.
 4. Penpot and draw.io.
-5. AFFiNE.
+5. AFFiNE: `deploy/affine`.
 6. Docs site: built by Actions, served by nginx.
 
 ## Devbox
@@ -133,7 +133,7 @@ Rollout order:
 
 1. Which machine runs the cluster: Mac with Colima, or Linux with microk8s.
 2. `values.yaml` for Keycloak, then rollout step 1.
-3. AFFiNE manifests: no upstream chart.
+3. AFFiNE chart: run once on Colima or microk8s. Add Keycloak OIDC.
 4. `devbox.json` for this repo.
 5. Untested: Sveltepress copy step, markmap link clicks, Penpot OIDC values.
 

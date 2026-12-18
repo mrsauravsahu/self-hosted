@@ -1,0 +1,16 @@
+{{- range $name, $size := dict "affine-config" .Values.persistence.config "affine-storage" .Values.persistence.storage "affine-postgres" .Values.persistence.postgres }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $name }}
+  namespace: {{ $.Release.Namespace }}
+spec:
+  accessModes: ["ReadWriteOnce"]
+  {{- with $.Values.persistence.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ $size }}
+{{- end }}

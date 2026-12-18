@@ -286,7 +286,7 @@ Docs and Spec Kit specs are plain markdown in the repo. Sveltepress was Saurav's
 <div class="card peach"><h3>1 · Keycloak</h3><p>and oauth2-proxy</p></div>
 <div class="card"><h3>2 · Forgejo</h3><p>and Actions runner</p></div>
 <div class="card"><h3>3 · Penpot</h3><p>and draw.io</p></div>
-<div class="card"><h3>4 · AFFiNE</h3><p>own manifests</p></div>
+<div class="card"><h3>4 · AFFiNE</h3><p>chart from homelab</p></div>
 <div class="card"><h3>5 · Docs site</h3><p>built by Actions</p></div>
 </div>
 
